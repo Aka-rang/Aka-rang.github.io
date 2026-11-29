@@ -37,8 +37,6 @@ Caffeine님이 팀을 모아주셨고, 디스코드 서버에 모여서 대회�
 
 *CaffeineAddiction 팀 등록 화면. 제 계정은 `akarang`입니다.*
 
-![Knights Frontier N0v4CTF 팀 디스코드에서 함께 활동하는 모습](/assets/img/n0v4ctf-2026/team-chat.png)
-
 이번에는 전부 온라인으로 참가했습니다. 각자 있는 곳에서 디스코드로 대화하면서 문제와 진행 상황을 공유했습니다.
 
 ## 2. 15명이 같이 문제를 푸는 방법
@@ -47,7 +45,7 @@ Caffeine님이 팀을 모아주셨고, 디스코드 서버에 모여서 대회�
 
 Caffeine님이 준비해주신 디스코드 봇과 문제별 스레드 덕분에 이 부분이 많이 정리됐습니다. 분야별로 채널을 나누고, 그 아래에서 문제마다 스레드를 사용했습니다. 풀린 문제에는 체크 표시가 붙어서 무엇이 남아 있는지 확인하기 편했습니다.
 
-![문제별 스레드와 풀이 완료 체크 표시가 있는 디스코드 화면](/assets/img/n0v4ctf-2026/discord-threads.webp)
+![문제별 스레드와 풀이 완료 체크 표시가 있는 디스코드 화면](/assets/img/n0v4ctf-2026/discord-threads.png)
 
 *문제별 스레드와 풀이 상태를 보면서 진행했습니다.*
 
@@ -91,7 +89,7 @@ Caffeine님이 준비해주신 디스코드 봇과 문제별 스레드 덕분에
 
 *최종 스코어보드. 5,031점, 48솔브는 팀 전체 기록입니다.*
 
-![운영진이 전체 269팀의 참가와 CaffeineAddiction의 1위를 발표한 화면](/assets/img/n0v4ctf-2026/winner-announcement.webp)
+![운영진이 전체 269팀의 참가와 CaffeineAddiction의 1위를 발표한 화면](/assets/img/n0v4ctf-2026/winner-announcement.png)
 
 *운영진의 최종 Top 3 발표에서도 CaffeineAddiction이 1위로 확인됐습니다.*
 
