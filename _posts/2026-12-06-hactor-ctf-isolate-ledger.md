@@ -12,7 +12,9 @@ reading_mode: true
 render_with_liquid: false
 ---
 
-[풀이 코드 내려받기](/assets/files/hactor-ctf-2026/isolate-ledger.zip) · 솔버와 실행 설명을 함께 담았다.
+[참조 풀이 코드 내려받기](/assets/files/hactor-ctf-2026/isolate-ledger.zip) · 솔버와 실행 설명을 함께 담았다.
+
+본문은 출제자 참조 풀이이며, 대회 후 확인한 [언인텐 풀이 비교](#unintended-solution)를 하단에 추가했다.
 
 ## 플랫폼 공개 문제 설명
 
@@ -39,8 +41,8 @@ backing store 크기를 섞어 쓴다. `valueOf()` 안에서 packed-double 배�
 얻는다.
 
 플래그는 JavaScript heap에 존재하지 않고, 숨겨진 Release 네이티브 callback이 성공했을 때만
-host가 `/run/flag`를 읽는다. 따라서 cage 메모리 원시 기능을 얻은 뒤에도 다음 세
-capability를 모두 정상 object에서 이식해야 한다.
+host가 `/run/flag`를 읽는다. 참조 솔버는 cage 메모리 원시 기능을 얻은 뒤 다음 세
+capability를 정상 object에서 각각 이식한다.
 
 - vault session의 Broker ExternalPointerTable handle
 - vault callback-data object
@@ -151,7 +153,7 @@ cage.setUint32(publicTemplateData + 16,
                cage.getUint32(vaultTemplateData + 16, true), true);
 ```
 
-세 요소 중 하나라도 빠지면 실패한다.
+참조 솔버의 필드별 이식 경로에서는 세 요소 중 하나라도 빠지면 실패한다.
 
 - callback data만 복사: Audit callback에 vault token이 들어가거나 계약이 맞지 않음
 - callback handle만 복사: Release를 호출하지만 public token이라 거부
@@ -173,3 +175,48 @@ print(audit(session));
 
 이 exploit은 현재 process의 배치 순서를 marker로 매번 다시 찾으므로 vault/public object의
 랜덤 순서나 인스턴스별 플래그에 의존하지 않는다.
+
+---
+
+## 추가: 언인텐 풀이 비교 {#unintended-solution}
+
+2026-12-06 작성한 비교 검토 자료를 바탕으로, 참가자 롸업과 출제자 참조 풀이의 차이를 정리했다. 여기서 ‘언인텐’은 규칙 위반이나 부정행위를 뜻하지 않는다. 출제자가 예상한 해법과 달리 제공된 서비스의 동작만으로 목표에 도달한 경로를 뜻한다.
+
+**비교 대상은 1위·3위 팀 롸업이며, 판정은 ‘출제 세부 경로를 단축한 대체 풀이’다.** 같은 V8 OOB에서 시작하되, 공개 audit 템플릿의 필드를 하나씩 바꾸는 대신 숨겨진 Release 템플릿 전체를 연결한다.
+
+### 원래 문제와 출제 의도
+
+참가자는 JavaScript 실행기에서 Array.prototype.with의 길이 불일치를 이용한다. index의 valueOf 중 packed-double 배열 길이를 줄이면 결과 배열은 예전 논리 길이를 유지하지만 더 짧은 backing store를 갖는다. 그 뒤 OOB로 인접 ArrayBuffer의 길이와 backing offset을 조작해 V8 sandbox cage 내부 읽기·쓰기를 얻는다.
+
+플래그는 JavaScript 객체에 미리 들어 있지 않다. 숨겨진 Release 네이티브 callback이 올바른 토큰과 vault Broker 세션을 받았을 때 host가 플래그 파일을 읽는다. 출제자의 참조 솔버는 cage 접근 후 다음 **세 필드**를 각각 이식한 뒤 정상 API를 호출한다.
+
+1. vault session의 같은 tag ExternalPointerTable(EPT) handle을 공개 session에 복사한다.
+2. vault callback-data tagged pointer를 공개 audit FunctionTemplateInfo의 data 필드에 복사한다.
+3. Release callback의 같은 tag external-pointer handle을 공개 audit 템플릿의 callback 필드에 복사한다.
+4. 정상적인 audit(session)을 호출한다.
+
+근거: 출제자 최종 검수 문서의 의도 경로 설명(10–29행), 참조 솔버의 필드 이식 부분(77–86행), 네이티브 capability 검증·플래그 읽기 구현.
+
+### 1위·3위 롸업의 대체 경로
+
+두 팀 모두 **같은 Array.with 길이 버그에서 시작**하고 OOB를 cage 내부 메모리 조작으로 확장한다. 차이는 권한을 옮기는 마지막 부분이다.
+
+| 단계 | 출제자 참조 솔버 | 1위 팀 롸업 69–71쪽 | 3위 팀 롸업 1–6쪽 |
+| --- | --- | --- | --- |
+| 함수의 Release 권한 | 공개 audit 템플릿의 data와 callback handle 두 필드를 따로 교체 | audit의 SharedFunctionInfo.function_data를 숨겨진 Release FunctionTemplateInfo **전체**로 교체 | 동일하게 숨겨진 Release FunctionTemplateInfo **전체**로 교체 |
+| vault 세션 확보 | 공개 session의 EPT handle에 vault handle 이식 | 숨겨진 vault session 객체를 찾아 fakeobj로 전달 | 공개 session의 EPT handle 후보를 탐색·교체 |
+| 최종 호출 | audit(session) | audit(fakeobj로 얻은 vault session) | audit(session) |
+
+FunctionTemplateInfo 전체를 연결하면 Release 템플릿에 들어 있는 토큰·callback 정보를 그대로 사용한다. 따라서 출제자 솔버가 수행한 **공개 audit 템플릿 내부 두 필드의 개별 이식**을 생략할 수 있다. 1위는 공개 세션 EPT 이식도 숨겨진 vault session 객체 직접 전달로 대체한다. 3위는 함수 권한 변경을 단축하면서 세션 쪽 EPT handle은 계속 조작한다.
+
+### 판정과 의미
+
+이 둘은 출제자가 고정해 둔 참조 솔버 절차와 다르며 난이도를 일부 단축한다. 다만 참가자 파일의 플래그를 단순 검색하거나 검증 API를 우회한 경로는 아니다. **원래의 V8 OOB와 네이티브 capability 경계 공략이 여전히 필요하다.** 그러므로 [Meridian Review Desk](/posts/hactor-ctf-meridian-review-desk/#unintended-solution)처럼 목표 체인의 후반을 통째로 건너뛴 사례와 구분해 “출제 세부 경로를 단축한 대체 풀이”로 판정한다.
+
+두 문서에 FunctionTemplateInfo 전체 교체라는 공통 아이디어가 있지만, vault 세션을 구하는 방식은 다르다. 이 자료만으로 팀 간 풀이 공유나 부정행위를 추정할 수 없다.
+
+### 증거 수준과 한계
+
+- 비교 검토에 사용된 자료: 1위 팀의 통합 롸업 69–71쪽, 3위 팀의 Isolate Ledger 롸업 1–6쪽, 출제자 최종 참조 솔버와 capability 소스, 두 팀의 DB 해결 기록.
+- 최종 참가자 ZIP의 해시는 출제자 최종 검수 기록 및 배포 이미지 제작 기록에 남은 값과 일치한다.
+- 대회 문제 VM이 삭제돼 참가자 두 스크립트를 같은 런타임에서 독립 재실행하지 않았다. 각 문서의 성공 서술과 DB 정답 기록은 확인했지만, 실행 안정성·반복 성공률은 이번 비교 검토에서 직접 측정하지 않았다.
