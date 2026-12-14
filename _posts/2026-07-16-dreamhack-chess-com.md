@@ -1,4 +1,6 @@
 ---
+section: ctf
+description: "URL을 검사하는 코드와 브라우저가 주소를 해석하는 방식의 차이를 정리한 짧은 노트다."
 title: "[DreamHack] Chess.com 풀이"
 date: 2026-07-16 11:54:20 +0900
 categories: [study, dreamhack]

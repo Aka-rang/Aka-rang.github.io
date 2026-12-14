@@ -1,4 +1,6 @@
 ---
+section: ctf
+description: "플러그인 레지스트리의 공개 응답과 검증 상태를 대조하며 게시 영수증이 생성되는 흐름을 살펴본다."
 title: "Plugin Registry"
 date: 2026-12-06 00:00:00 +0900
 categories: [ctf, pwn]

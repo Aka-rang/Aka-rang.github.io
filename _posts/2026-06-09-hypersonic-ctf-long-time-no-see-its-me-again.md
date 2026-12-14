@@ -1,4 +1,6 @@
 ---
+section: ctf
+description: "손상된 가상 디스크의 저장 형식과 파일 시스템 흔적을 분석해 원본 자료를 복구한 과정을 기록한다."
 title: "[Hypersonic CTF] long time no see, its me again Writeup"
 date: 2026-06-09 00:00:00 +0900
 categories: [ctf, forensics]

@@ -1,4 +1,6 @@
 ---
+section: ctf
+description: "배송 라벨 미리보기 서비스에서 PHP의 세션 처리 방식과 객체 수명 사이의 관계를 분석한다."
 title: "Parcel Desk: 출고되지 않은 소포"
 date: 2026-12-06 00:00:00 +0900
 categories: [ctf, web]

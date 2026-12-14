@@ -1,0 +1,27 @@
+---
+layout: default
+---
+<article class="project-detail">
+  <a class="inline-link" href="{{ '/projects/' | relative_url }}">{% include icon.html name='back' %} 프로젝트</a>
+  {% include page-title.html %}
+  <dl class="facts">
+    {% if page.period %}<dt>기간</dt><dd>{{ page.period | escape }}</dd>{% endif %}
+    {% if page.team %}<dt>팀 구성</dt><dd>{{ page.team | escape }}</dd>{% endif %}
+    {% if page.status %}<dt>상태</dt><dd>{{ page.status | escape }}</dd>{% endif %}
+    {% if page.role %}<dt>참여 범위</dt><dd>{{ page.role | escape }}</dd>{% endif %}
+  </dl>
+  {% if page.image and page.image_in_body != true %}<img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | escape }}">{% endif %}
+  <div class="content">{% include lang.html %}{% include refactor-content.html content=content lang=lang %}</div>
+  {% if page.resources.size > 0 %}
+    <section class="connections"><h2>프로젝트 자료</h2>
+      {% for resource in page.resources %}<a class="inline-link" href="{{ resource.url | relative_url }}">{{ resource.label | escape }} {% include icon.html name='external' %}</a>{% endfor %}
+    </section>
+  {% endif %}
+  {% assign related = site.data.catalog.posts | where_exp: 'post', 'page.related_posts contains post.url' %}
+  {% if related.size > 0 %}
+    <section class="connections"><h2>관련 글</h2>
+      {% for post in related %}{% include post-row.html post=post %}{% endfor %}
+    </section>
+  {% endif %}
+</article>
+{% include image-viewer.html -%}

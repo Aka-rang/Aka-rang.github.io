@@ -1,4 +1,6 @@
 ---
+section: ctf
+description: "문서 검토 서비스의 HTML 정제 과정과 브라우저에서 문서 요소를 참조하는 방식을 비교한다."
 title: "[Hypersonic CTF] tiny docs Writeup"
 date: 2026-06-09 00:00:00 +0900
 categories: [ctf, web]

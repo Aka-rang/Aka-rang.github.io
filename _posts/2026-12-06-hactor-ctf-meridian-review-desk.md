@@ -1,4 +1,6 @@
 ---
+section: ctf
+description: "문서 검토 서비스에서 요청과 응답의 경계를 처리하는 방식을 분석하고 두 풀이가 갈라지는 지점을 짚는다."
 title: "Meridian Review Desk"
 date: 2026-12-06 00:00:00 +0900
 categories: [ctf, web]

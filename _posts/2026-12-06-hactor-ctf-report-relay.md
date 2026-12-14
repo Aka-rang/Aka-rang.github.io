@@ -1,4 +1,6 @@
 ---
+section: ctf
+description: "보고서 검사 결과의 계보를 복원하고 캐시와 실행 상태가 일치하지 않는 상황을 분석한다."
 title: "Report Relay"
 date: 2026-12-06 00:00:00 +0900
 categories: [ctf, web]

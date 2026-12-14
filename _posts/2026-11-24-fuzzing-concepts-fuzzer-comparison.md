@@ -1,4 +1,7 @@
 ---
+section: technology
+featured: 3
+cover: fuzzer
 title: "퍼징의 기본 개념과 주요 퍼저 비교"
 description: "퍼징의 핵심 개념과 동작 과정을 정리하고 AFL++, libFuzzer, WinAFL, Jackalope, RESTler 등 주요 퍼저의 특징과 선택 기준을 비교한다."
 date: 2026-11-24 00:00:00 +0900

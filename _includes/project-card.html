@@ -1,0 +1,18 @@
+{% assign work = include.project %}
+<article class="project-card">
+  {% if work.image %}
+    <img src="{{ work.image | relative_url }}" alt="{{ work.image_alt | escape }}" loading="lazy">
+  {% elsif work.illustration == 'vision' %}
+    <div class="vision-art" aria-hidden="true">{% include art/vision.svg %}</div>
+  {% endif %}
+  <div class="project-copy">
+    {% if work.status %}<span class="label">{{ work.status | escape }}</span>{% endif %}
+    <h3><a href="{{ work.url | relative_url }}">{{ work.title | escape }}</a></h3>
+    <p>{{ work.description | escape }}</p>
+    {% if work.role %}<p class="role"><strong>역할</strong> {{ work.role | escape }}</p>{% endif %}
+    <div class="actions">
+      <a class="inline-link" href="{{ work.url | relative_url }}">상세 보기 {% include icon.html name='arrow' %}</a>
+      {% if work.resources.first %}<a href="{{ work.resources.first.url | relative_url }}">{{ work.resources.first.label | escape }} {% include icon.html name='external' %}</a>{% endif %}
+    </div>
+  </div>
+</article>

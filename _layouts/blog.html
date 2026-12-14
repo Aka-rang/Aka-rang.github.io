@@ -1,0 +1,49 @@
+---
+layout: default
+---
+{% assign listing = site.data.catalog[page.nav] %}
+<div class="catalog" data-catalog data-index="{{ '/assets/js/data/search.json' | relative_url }}">
+  {% include page-title.html %}
+  {% if page.nav == 'blog' %}{% include explore.html %}{% endif %}
+  <form class="filters enhanced" role="search" aria-label="검색과 필터" action="{{ page.url | relative_url }}">
+    <div class="search-box">
+      {% include icon.html name='search' %}
+      <input id="search" type="search" name="q" placeholder="제목·본문·태그{% if page.nav == 'search' %}·대회명{% endif %} 검색" aria-label="검색어" autocomplete="off">
+      <button class="primary button">검색</button>
+    </div>
+    <fieldset class="section-switch">
+      <legend class="sr-only">주분류</legend>
+      <label><input type="radio" name="section" value="" checked><span>전체</span></label>
+      {% for section in site.data.sections %}
+        {% if page.nav == 'blog' and section[0] == 'ctf' %}{% continue %}{% endif %}
+        <label><input type="radio" name="section" value="{{ section[0] }}"><span>{{ section[1] }}</span></label>
+      {% endfor %}
+    </fieldset>
+    <div class="select-row">
+      <label><span class="sr-only">태그</span><select name="tag">
+        <option value="">모든 태그</option>
+        {% for tag in listing.tags %}<option value="{{ tag | escape }}">{{ tag | escape }}</option>{% endfor %}
+      </select></label>
+      <label><span class="sr-only">활동</span><select name="activity">
+        <option value="">모든 활동{% if page.nav == 'search' %}·대회{% endif %}</option>
+        {% for activity in listing.activities %}<option>{{ activity | escape }}</option>{% endfor %}
+      </select></label>
+      <button class="reset" type="reset">{% include icon.html name='reset' %} 초기화</button>
+    </div>
+  </form>
+  <div class="sort-row">
+    <h2 aria-live="polite" aria-atomic="true">전체 글 <strong data-count>{{ listing.posts.size }}편</strong></h2>
+    <select class="enhanced" name="sort" aria-label="정렬 순서">
+      <option value="new">최신순</option><option value="old">오래된순</option><option value="name">제목순</option>
+    </select>
+  </div>
+  <p class="search-note" role="status" hidden></p>
+  <div id="results">
+    {% for article in listing.posts %}{% include post-row.html post=article %}{% endfor %}
+  </div>
+  <div class="empty" hidden>
+    {% include icon.html name='search' %}<h3>조건에 맞는 글이 없습니다</h3>
+    <p>검색어를 줄이거나 다른 주제를 선택해 보세요.</p><button class="button" type="button">검색과 필터 초기화</button>
+  </div>
+  <nav class="pager" aria-label="글 목록 페이지"></nav>
+</div>

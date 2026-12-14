@@ -1,4 +1,6 @@
 ---
+section: ctf
+description: "리눅스 커널의 공지 큐에서 취소된 작업과 비동기 처리 사이에 생기는 객체 수명 문제를 분석한다."
 title: "Queue Register"
 date: 2026-12-06 00:00:00 +0900
 categories: [ctf, pwn]

@@ -1,4 +1,6 @@
 ---
+section: ctf
+description: "릴리스 조정 서비스의 식별자 해석과 캐시가 처리 결과에 미치는 영향을 분석한다."
 title: "Echo Release"
 date: 2026-12-06 00:00:00 +0900
 categories: [ctf, web]

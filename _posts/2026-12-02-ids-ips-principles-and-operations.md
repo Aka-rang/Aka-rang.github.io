@@ -1,4 +1,5 @@
 ---
+section: technology
 title: "IDS와 IPS의 동작 원리와 유형 및 운영 방법"
 description: "IDS와 IPS의 배치 방식과 탐지 원리, 오탐·미탐을 평가하는 기준을 정리하고 Suricata 규칙 예시로 경보와 차단의 차이를 살펴본다."
 date: 2026-12-02 00:00:00 +0900

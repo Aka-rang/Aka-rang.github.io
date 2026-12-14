@@ -1,4 +1,6 @@
 ---
+section: ctf
+description: "문의 내용이 사용자와 관리자 화면에 표시되는 과정을 따라가며, 두 화면의 입력 처리 차이를 살펴본다."
 title: "[Hypersonic CTF] enquiry system Writeup"
 date: 2026-06-09 00:00:00 +0900
 categories: [ctf, web]

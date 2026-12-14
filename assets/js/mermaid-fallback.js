@@ -1,53 +1,30 @@
-(function () {
-  "use strict";
-
-  async function renderDiagrams() {
-    if (!window.mermaid || typeof window.mermaid.run !== "function") {
-      return;
-    }
-
-    var pending = [];
-
-    document.querySelectorAll("pre > code.language-mermaid").forEach(function (code) {
-      var source = code.parentElement;
-      var next = source.nextElementSibling;
-
-      // Chirpy may already have prepared or rendered this diagram.
-      if (next && next.classList.contains("mermaid")) {
-        return;
+(() => {
+  'use strict';
+  const sources = document.querySelectorAll('pre > code.language-mermaid');
+  if (!window.mermaid || !sources.length) return;
+  let version = 0;
+  async function draw() {
+    const render = ++version;
+    const dark = document.documentElement.dataset.mode === 'dark';
+    mermaid.initialize({startOnLoad: false, securityLevel: 'strict', theme: dark ? 'dark' : 'default'});
+    for (const [i, code] of sources.entries()) {
+      if (render !== version) return;
+      const source = code.parentElement;
+      const diagram = source.nextElementSibling?.matches('.mermaid') ? source.nextElementSibling : document.createElement('div');
+      try {
+        const { svg } = await mermaid.render('diagram-' + render + '-' + i, code.textContent);
+        if (render !== version) return;
+        diagram.className = 'mermaid';
+        diagram.innerHTML = svg;
+        source.after(diagram);
+        source.hidden = true;
+      } catch (error) {
+        source.hidden = false;
+        diagram.remove();
+        console.warn('다이어그램을 그릴 수 없어 원문을 표시합니다.', error);
       }
-
-      var diagram = document.createElement("pre");
-      diagram.className = "mermaid";
-      diagram.textContent = code.textContent;
-      source.after(diagram);
-      pending.push({ source: source, diagram: diagram });
-    });
-
-    if (pending.length === 0) {
-      return;
-    }
-
-    window.mermaid.initialize({
-      startOnLoad: false,
-      theme: document.documentElement.dataset.mode === "dark" ? "dark" : "default"
-    });
-
-    try {
-      await window.mermaid.run({
-        nodes: pending.map(function (item) { return item.diagram; })
-      });
-      pending.forEach(function (item) { item.source.classList.add("d-none"); });
-    } catch (error) {
-      // Keep the readable source if the library cannot render the diagram.
-      pending.forEach(function (item) { item.diagram.remove(); });
-      console.warn("Unable to render Mermaid diagram", error);
     }
   }
-
-  document.addEventListener("DOMContentLoaded", renderDiagrams);
-  document.addEventListener("turbo:load", renderDiagrams);
-  if (document.readyState !== "loading") {
-    renderDiagrams();
-  }
+  document.addEventListener('theme-change', draw);
+  draw();
 })();

@@ -1,4 +1,6 @@
 ---
+section: ctf
+description: "키 회전 장치의 캡처와 계약 검증 규칙을 분석하고 서명식과 암호화된 기록의 관계를 확인한다."
 title: "굴절된 서명식: 캡처 계약"
 date: 2026-12-06 00:00:00 +0900
 categories: [ctf, crypto]

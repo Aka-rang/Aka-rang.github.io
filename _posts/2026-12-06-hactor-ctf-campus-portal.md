@@ -1,4 +1,6 @@
 ---
+section: ctf
+description: "학사 포털의 학생 화면과 교무 화면에서 접근 권한을 확인하는 위치가 어떻게 다른지 살펴본다."
 title: "캠퍼스 포털"
 date: 2026-12-06 00:00:00 +0900
 categories: [ctf, web]

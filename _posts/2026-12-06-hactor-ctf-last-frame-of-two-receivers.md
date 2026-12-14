@@ -1,4 +1,6 @@
 ---
+section: ctf
+description: "두 수신기의 녹음과 펌웨어를 비교해 누락된 신호를 보완하고 마지막 전송 기록을 복원한다."
 title: "두 수신기의 마지막 프레임"
 date: 2026-12-06 00:00:00 +0900
 categories: [ctf, misc]

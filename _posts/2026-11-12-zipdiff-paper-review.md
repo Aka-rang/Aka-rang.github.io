@@ -1,4 +1,7 @@
 ---
+section: research
+featured: 2
+cover: archive
 title: "[논문리뷰]ZipDiff — ZIP 파서의 해석 차이와 보안 우회"
 description: "USENIX Security 2025 ZipDiff의 문제의식과 방법론을 살펴보고, C1의 두 가지 구성법을 무해한 텍스트로 재현해 검사와 사용의 해석 차이를 확인한다."
 date: 2026-11-12 00:00:00 +0900

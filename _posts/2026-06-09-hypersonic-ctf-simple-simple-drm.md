@@ -1,4 +1,6 @@
 ---
+section: ctf
+description: "Electron 기반 문서 뷰어의 파일 구성과 DRM 처리 흐름을 역분석한다."
 title: "[Hypersonic CTF] simple simple drm Writeup"
 date: 2026-06-09 00:00:00 +0900
 categories: [ctf, reversing]

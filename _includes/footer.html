@@ -1,0 +1,12 @@
+<footer class="foot">
+  <div class="wrap">
+    <small>© {{ site.time | date: '%Y' }} {{ site.social.name }}</small>
+    <nav aria-label="하단 메뉴">
+      <a href="{{ '/about/' | relative_url }}">소개</a>
+      <a href="{{ '/study/' | relative_url }}">활동 모음</a>
+      <a href="{{ '/archives/' | relative_url }}">연도별 글</a>
+      <a href="{{ site.social.links.first }}">GitHub {% include icon.html name='external' %}</a>
+      <a href="{{ '/feed.xml' | relative_url }}">{% include icon.html name='rss' %} RSS</a>
+    </nav>
+  </div>
+</footer>

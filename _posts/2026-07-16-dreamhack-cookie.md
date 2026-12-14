@@ -1,4 +1,6 @@
 ---
+section: ctf
+description: "로그인한 사용자를 구분하는 데 쿠키와 세션이 어떤 역할을 하는지 살펴본다."
 title: "[DreamHack] cookie 풀이"
 date: 2026-07-16 11:01:14 +0900
 categories: [study, dreamhack]

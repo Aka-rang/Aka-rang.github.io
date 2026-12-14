@@ -1,4 +1,6 @@
 ---
+section: ctf
+description: "세 갈래로 나뉜 퀴즈의 조건을 살펴보고, 각 문제의 답이 하나의 결과로 연결되는 과정을 정리한다."
 title: "[Hypersonic CTF] EasyQuiz 라이트업"
 date: 2026-06-09 00:00:00 +0900
 categories: [ctf, misc]

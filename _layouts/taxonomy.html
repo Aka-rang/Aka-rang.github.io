@@ -1,0 +1,33 @@
+---
+layout: default
+---
+<div class="catalog">
+  {% include page-title.html %}
+  {% include explore.html %}
+  {% if page.url == '/archives/' %}
+    <div id="archives">
+      {% assign years = site.data.catalog.posts | group_by_exp: 'post', 'post.date | date: "%Y"' %}
+      {% for year in years %}
+        <h2 class="group-subtitle">{{ year.name }}년 <small>{{ year.items.size }}편</small></h2>
+        <ul class="recent">{% for post in year.items %}{% include plain-row.html post=post %}{% endfor %}</ul>
+      {% endfor %}
+    </div>
+  {% else %}
+    {% if page.url == '/tags/' %}{% assign terms = site.tags | sort %}{% else %}{% assign terms = site.categories | sort %}{% endif %}
+    <div class="terms" id="{% if page.url == '/tags/' %}tags{% else %}categories{% endif %}">
+    {% assign group_id = 0 %}
+    {% for term in terms %}
+      {% assign term_name = term[0] %}
+      {% assign term_slug = term_name | slugify | url_encode %}
+      {% assign term_url = page.url | append: term_slug | append: '/' %}
+      {% if page.url == '/categories/' and term[1].first.categories.first == term_name %}
+        {% capture old_id %}h_{{ group_id }}{% endcapture %}
+        {% assign group_id = group_id | plus: 1 %}
+      {% else %}{% assign old_id = nil %}{% endif %}
+      <a href="{{ term_url | relative_url }}"{% if old_id %} id="{{ old_id }}"{% endif %}>
+        <span{% if old_id %} id="{{ old_id | replace: 'h_', 'l_' }}"{% endif %}>{{ term_name | escape }}</span><small>{{ term[1].size }}</small>
+      </a>
+    {% endfor %}
+    </div>
+  {% endif %}
+</div>

@@ -1,4 +1,6 @@
 ---
+section: ctf
+description: "Android 오디오 처리 엔진의 그래프 컴파일부터 네이티브 객체 수명과 앱 간 권한 검사까지 살펴본다."
 title: "Pocket Studio"
 date: 2026-12-06 00:00:00 +0900
 categories: [ctf, pwn]

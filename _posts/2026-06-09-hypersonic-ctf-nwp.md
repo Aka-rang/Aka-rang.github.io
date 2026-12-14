@@ -1,4 +1,6 @@
 ---
+section: ctf
+description: "프로그램이 사용자 입력을 메모리 위치로 해석하는 과정에서 범위 검사가 중요한 이유를 살펴본다."
 title: "[Hypersonic CTF] nwp Writeup"
 date: 2026-06-09 00:00:00 +0900
 categories: [ctf, pwn]

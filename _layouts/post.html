@@ -1,0 +1,47 @@
+---
+layout: default
+---
+{% include lang.html %}
+{% assign headings = content | article_headings %}
+<article class="reader{% unless page.toc and headings.size > 0 %} no-outline{% endunless %}">
+  <header class="post-title">
+    <div class="meta">
+      {% if page.section == 'ctf' %}
+        <a class="label ctf" href="{{ '/writeups/' | relative_url }}#{{ page.event | slugify }}">{{ page.section_name | escape }}</a>
+      {% elsif site.data.sections[page.section] %}
+        <a class="label {{ page.section | slugify }}" href="{{ '/blog/' | relative_url }}?section={{ page.section | url_encode }}">{{ page.section_name | escape }}</a>
+      {% else %}
+        <span class="label">{{ page.section_name | escape }}</span>
+      {% endif %}
+      {% if page.kind %}<span>{{ page.kind | escape }}</span>{% endif %}
+      {% include time.html date=page.date %}
+      {% if page.last_modified_at %}<span>수정 {% include time.html date=page.last_modified_at %}</span>{% endif %}
+    </div>
+    <h1>{{ page.title | escape }}</h1>
+    {% if page.description %}<p>{{ page.description | escape }}</p>{% endif %}
+    <div class="keywords">
+      {% for tag in page.tags %}<a href="{{ '/tags/' | relative_url }}{{ tag | slugify | url_encode }}/">#{{ tag | escape }}</a>{% endfor %}
+    </div>
+    {% if page.image %}<img src="{{ page.image.path | default: page.image | relative_url }}" alt="{{ page.image.alt | escape }}">{% endif %}
+  </header>
+  {% if page.toc and headings.size > 0 %}
+    <details class="outline" open>
+      <summary>{% include icon.html name='list' %} 목차 {% include icon.html name='chevron' %}</summary>
+      <nav aria-label="이 글의 목차" id="toc">
+        {% for heading in headings %}
+          <a href="#{{ heading.id | escape }}" class="level-{{ heading.level }}">{{ heading.label | escape }}</a>
+        {% endfor %}
+      </nav>
+    </details>
+  {% endif %}
+  <div class="post-text">
+    <div class="content">{% include refactor-content.html content=content lang=lang %}</div>
+    <div class="byline">
+      <a href="{{ '/about/' | relative_url }}"><img src="{{ site.avatar }}" alt="" width="34" height="34" loading="lazy"> {{ site.social.name }}</a>
+      <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+      <a href="#top">맨 위로 {% include icon.html name='up' %}</a>
+    </div>
+    {% include connections.html %}
+  </div>
+</article>
+{% include image-viewer.html -%}

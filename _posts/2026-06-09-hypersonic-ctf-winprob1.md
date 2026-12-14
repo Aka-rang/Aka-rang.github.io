@@ -1,4 +1,6 @@
 ---
+section: ctf
+description: "Windows 서비스가 실행되는 계정과 파일 접근 권한 사이의 관계를 가상 환경에서 살펴본다."
 title: "[Hypersonic CTF] winprob1 Writeup"
 date: 2026-06-09 00:00:00 +0900
 categories: [ctf, windows]

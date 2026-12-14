@@ -1,4 +1,6 @@
 ---
+section: ctf
+description: "잔류 프레임에 섞인 잡음과 오류를 구분하고 여러 장부의 기록이 맞물리는 과정을 정리한다."
 title: "겹친 장부: 잔류 프레임"
 date: 2026-12-06 00:00:00 +0900
 categories: [ctf, crypto]

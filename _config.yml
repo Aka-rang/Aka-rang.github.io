@@ -6,10 +6,10 @@ lang: ko
 timezone: Asia/Seoul
 
 title: Aka-rang
-tagline: CTF writeups, study logs, and security notes
+tagline: 보안 연구와 개발 기록
 
 description: >-
-  CTF 풀이, 보안 공부, 개발하면서 배운 내용을 정리하는 개인 기술 블로그.
+  한혁 · Aka-rang의 보안 기술 블로그. 취약점 분석, CTF·워게임 풀이, 프로젝트와 활동을 기록합니다.
 
 url: "https://aka-rang.github.io"
 baseurl: ""
@@ -18,13 +18,11 @@ github:
   username: Aka-rang
 
 social:
-  name: Aka-rang
+  name: 한혁 · Aka-rang
   email:
   links:
     - https://github.com/Aka-rang
     - https://aka-rang.github.io
-
-theme_mode: dark
 
 avatar: https://avatars.githubusercontent.com/u/273747484?v=4
 social_preview_image: https://avatars.githubusercontent.com/u/273747484?v=4
@@ -34,7 +32,7 @@ live2d:
   model: /assets/live2d/yachiyo/model.model3.json
   desktop_left_rem: 0.35
   desktop_bottom_rem: -0.35
-  desktop_width: 280
+  desktop_width: 247
   desktop_zoom: 2.18
   desktop_y_ratio: 1.98
   mobile_width: 165
@@ -105,11 +103,19 @@ kramdown:
       start_line: 1
 
 collections:
+  projects:
+    output: true
+    permalink: /projects/:name/
   tabs:
     output: true
     sort_by: order
 
 defaults:
+  - scope:
+      path: ""
+      type: projects
+    values:
+      layout: project
   - scope:
       path: ""
       type: posts
@@ -142,6 +148,10 @@ compress_html:
     envs: [development]
 
 exclude:
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - node_modules
   - "*.gem"
   - "*.gemspec"
   - docs

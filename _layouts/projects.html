@@ -1,0 +1,13 @@
+---
+layout: default
+---
+{% include page-title.html %}
+<div class="projects">
+{% for project in site.data.catalog.projects %}
+  {% include project-card.html project=project %}
+{% else %}
+  <div class="empty"><h2>아직 공개된 프로젝트가 없습니다</h2>
+    <a class="inline-link" href="{{ '/blog/' | relative_url }}">개발과 학습 기록 읽기 {% include icon.html name='arrow' %}</a>
+  </div>
+{% endfor %}
+</div>

@@ -1,0 +1,10 @@
+{% assign row = include.post %}
+<article class="post-row" data-article data-section="{{ row.section | escape }}" data-tags="{{ row.tags | jsonify | escape }}" data-activity="{{ row.activity | escape }}" data-event="{{ row.event | escape }}">
+  <div class="meta"><span class="label {{ row.section | slugify }}">{{ row.section_name }}</span>
+    {% if row.activity %}<span>{{ row.activity | escape }}</span>{% endif %}
+    {% include time.html date=row.date %}
+  </div>
+  <h3><a href="{{ row.url | relative_url }}">{{ row.title | escape }}</a></h3>
+  {% if row.description %}<p>{{ row.description | escape }}</p>{% endif %}
+  {% include tags.html tags=row.key_tags %}
+</article>

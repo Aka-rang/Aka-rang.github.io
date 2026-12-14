@@ -1,0 +1,37 @@
+---
+layout: default
+---
+<div class="catalog" data-games>
+  {% include page-title.html %}
+  {% assign events = site.data.catalog.games | group_by: 'event' %}
+  {% if site.data.ctf_results.events.size > 0 %}
+    {% include ctf-timeline.html results=site.data.ctf_results groups=events %}
+  {% endif %}
+  <div class="group-tools" id="writeup-list" tabindex="-1">
+    <div class="segmented enhanced" role="group" aria-label="풀이 묶음 기준">
+      <button type="button" data-view="event" aria-pressed="true">{% include icon.html name='flag' %} 대회·플랫폼별</button>
+      <button type="button" data-view="field" aria-pressed="false">{% include icon.html name='layers' %} 분야별</button>
+    </div>
+    <span>풀이·후기 {{ site.data.catalog.games.size }}편</span>
+  </div>
+  <div class="game-groups">
+  {% for event in events %}
+    <details class="group" id="{{ event.name | slugify }}" open>
+      <summary>{% include icon.html name='chevron' %}<h2>{{ event.name | escape }}</h2><span class="count">{{ event.items.size }}편</span></summary>
+      <ul class="games">
+      {% for entry in event.items %}
+        <li data-event="{{ entry.event | escape }}" data-field="{{ entry.discipline | escape }}" data-field-id="field-{{ entry.discipline | slugify }}">
+          <a href="{{ entry.url | relative_url }}">
+            <span class="game-name">{{ entry.problem | escape }}{% if entry.level %} <small>{{ entry.level | escape }}</small>{% endif %}</span>
+            <span class="game-event">{{ entry.event | escape }}</span>
+            <span class="game-field">{{ entry.area | escape }}</span>
+            {% include time.html date=entry.date %}
+          </a>
+        </li>
+      {% endfor %}
+      </ul>
+    </details>
+  {% endfor %}
+  </div>
+  <a class="inline-link" href="{{ '/study/' | relative_url }}">HSKF 등 활동 기록 보기 {% include icon.html name='arrow' %}</a>
+</div>

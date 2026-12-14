@@ -1,4 +1,6 @@
 ---
+section: ctf
+description: "리눅스 실행 파일의 입력 검증 과정을 역분석하고, 각 조건이 최종 판정에 어떻게 반영되는지 정리한다."
 title: "[Hypersonic CTF] No.. This is Terrible Writeup"
 date: 2026-06-09 00:00:00 +0900
 categories: [ctf, reversing]

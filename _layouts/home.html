@@ -1,0 +1,66 @@
+---
+layout: default
+---
+{% if paginator.page > 1 %}
+  {% include legacy-page.html %}
+{% else %}
+  <div class="home">
+    <header class="home-intro">
+      <img src="{{ site.avatar | relative_url }}" alt="" width="82" height="82">
+      <div>
+        <h1>한혁의 보안 노트</h1>
+        <p>CTF 문제를 풀다가 어디서 막혔는지, 어떻게 실마리를 찾았는지 적어 둡니다.<br> 논문을 읽고 직접 해 본 실험과 팀 프로젝트 이야기도 씁니다.</p>
+        <div class="home-links">
+          <a href="{{ '/blog/' | relative_url }}">글 읽기 {% include icon.html name='arrow' %}</a>
+          <a href="{{ '/projects/' | relative_url }}">프로젝트 보기 {% include icon.html name='arrow' %}</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="home-columns">
+      <section id="post-list" aria-labelledby="selected-title">
+        <header class="home-heading"><h2 id="selected-title">대표 글</h2></header>
+        {% for post in site.data.catalog.featured %}
+          <article class="home-entry">
+            <div class="meta"><span>{{ post.section_name | escape }}</span>{% include time.html date=post.date %}</div>
+            <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
+            <p>{{ post.description | escape }}</p>
+            {% include tags.html tags=post.key_tags %}
+          </article>
+        {% endfor %}
+      </section>
+
+      <div class="home-side">
+        {% assign featured_projects = site.data.catalog.projects | where: 'featured', true %}
+        {% if featured_projects.size > 0 %}
+          <section class="home-projects" aria-labelledby="project-title">
+            <header class="home-heading"><h2 id="project-title">프로젝트</h2></header>
+            {% for project in featured_projects limit:2 %}
+              {% include project-card.html project=project %}
+            {% endfor %}
+          </section>
+        {% endif %}
+        <section aria-labelledby="recent-title">
+          <header class="home-heading">
+            <h2 id="recent-title">최근 글</h2>
+            <a class="more" href="{{ '/archives/' | relative_url }}">연도별 보기 {% include icon.html name='arrow' %}</a>
+          </header>
+          <ul class="recent">
+            {% for group in site.data.catalog.recent %}
+              {% assign latest = group.first %}
+              <li>
+                {% if group.size > 1 %}
+                  <a href="{{ '/writeups/' | relative_url }}#{{ latest.event | slugify }}"><span class="recent-title">{{ latest.event | escape }} <small>{{ group.size }}편</small></span>
+                {% else %}
+                  <a href="{{ latest.url | relative_url }}"><span class="recent-title">{{ latest.title | escape }}</span>
+                {% endif %}
+                  {% include time.html date=latest.date %}
+                </a>
+              </li>
+            {% endfor %}
+          </ul>
+        </section>
+      </div>
+    </div>
+  </div>
+{% endif %}

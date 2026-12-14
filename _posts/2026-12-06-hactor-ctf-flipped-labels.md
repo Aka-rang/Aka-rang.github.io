@@ -1,4 +1,6 @@
 ---
+section: ctf
+description: "순서가 섞인 출고 기록과 단말의 잔류 자료를 대조해 표찰의 원문을 복원한다."
 title: "뒤집힌 표찰: 잔류 상태"
 date: 2026-12-06 00:00:00 +0900
 categories: [ctf, misc]

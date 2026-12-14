@@ -1,4 +1,6 @@
 ---
+section: ctf
+description: "키 회전 중계기의 캡처를 해석하고 오류 정정 결과와 계약 검증 기록을 교차 확인한다."
 title: "교차된 회전 기록"
 date: 2026-12-06 00:00:00 +0900
 categories: [ctf, crypto]

@@ -1,0 +1,52 @@
+{% assign months = include.results.events | group_by: 'month' %}
+<section class="ctf-timeline" aria-labelledby="ctf-record">
+  <header>
+    <h2 id="ctf-record"><span>{{ include.results.year }}</span> CTF 참가 기록</h2>
+    <p>{{ months.first.name }}월–{{ months.last.name }}월 · {{ include.results.events.size }}개 대회</p>
+    <dl class="ctf-honors" aria-label="주요 성적">
+      {% for pair in include.results.markers %}
+        {% assign marker = pair[1] %}
+        {% unless marker.label %}{% continue %}{% endunless %}
+        {% assign wins = include.results.events | where: 'result', pair[0] %}
+        {% if wins.size > 0 %}
+          <div>
+            <dt class="is-{{ marker.kind }}">{% include icon.html name=marker.icon %} {{ marker.label }}</dt>
+            <dd>{{ wins.size }}회</dd>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </dl>
+    <a class="inline-link" href="#writeup-list">풀이 목록으로 {% include icon.html name='arrow' %}</a>
+  </header>
+
+  <ol class="ctf-months">
+    {% for month in months %}
+      <li class="ctf-month">
+        <time datetime="{{ include.results.year }}-{{ month.name | prepend: '0' | slice: -2, 2 }}">{{ month.name }}월</time>
+        <ul>
+          {% for contest in month.items %}
+            {% assign marker = include.results.markers[contest.result] %}
+            <li class="ctf-contest">
+              <div class="ctf-name">
+                <span>{{ contest.name | escape }}</span>
+                {% if contest.detail %}<small>{{ contest.detail | escape }}</small>{% endif %}
+                {% if contest.group %}
+                  {% assign group = include.groups | where: 'name', contest.group | first %}
+                  {% if group %}
+                    <a data-event-link href="{{ '/writeups/' | relative_url }}#{{ group.name | slugify }}"><span class="sr-only">{{ contest.name | escape }} </span>풀이 {{ group.items.size }}편 {% include icon.html name='arrow' %}</a>
+                  {% endif %}
+                {% elsif contest.review %}
+                  <a href="{{ contest.review | relative_url }}"><span class="sr-only">{{ contest.name | escape }} </span>참가 후기 {% include icon.html name='arrow' %}</a>
+                {% endif %}
+              </div>
+              <strong class="ctf-result{% if marker %} is-{{ marker.kind }}{% endif %}">
+                {% if marker %}{% include icon.html name=marker.icon %}{% endif %}
+                {{ contest.result | escape }}
+              </strong>
+            </li>
+          {% endfor %}
+        </ul>
+      </li>
+    {% endfor %}
+  </ol>
+</section>

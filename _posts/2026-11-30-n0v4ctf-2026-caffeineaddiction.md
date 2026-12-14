@@ -1,4 +1,7 @@
 ---
+section: activity
+ctf_event: "N0v4CTF 2026"
+challenge_category: "참가 후기"
 layout: post
 title: "N0v4CTF 2026 참가 후기 — CaffeineAddiction 1위"
 date: 2026-11-30 00:00:00 +0900

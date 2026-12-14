@@ -1,4 +1,6 @@
 ---
+section: ctf
+description: "물류 관문의 세션 기록과 승인 정책을 대조하고 상태가 바뀌는 순서를 분석한다."
 title: "야간 관문"
 date: 2026-12-06 00:00:00 +0900
 categories: [ctf, misc]

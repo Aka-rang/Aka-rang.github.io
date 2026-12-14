@@ -1,0 +1,24 @@
+{% assign related_posts = site.data.catalog.posts | related_reading: page %}
+{% assign projects = site.data.catalog.projects | where_exp: "project", "project.related_posts contains page.url" %}
+{% if page.activity or projects.size > 0 %}
+  <nav class="connections connected" aria-label="같은 활동과 프로젝트">
+    {% if page.study_group %}
+      <a href="{{ '/study/' | relative_url }}#{{ page.study_group | slugify }}">{% include icon.html name='layers' %} {{ page.study_group | escape }} 모아보기</a>
+    {% elsif page.activity and page.event == nil %}
+      <a href="{{ '/blog/' | relative_url }}?activity={{ page.activity | url_encode }}">{{ page.activity | escape }} 모아보기</a>
+    {% endif %}
+    {% if page.event %}
+      <a href="{{ '/writeups/' | relative_url }}#{{ page.event | slugify }}">{% include icon.html name='flag' %} {{ page.event | escape }} 모아보기</a>
+    {% endif %}
+    {% for project in projects %}<a href="{{ project.url | relative_url }}">{% include icon.html name='folder' %} {{ project.title | escape }}</a>{% endfor %}
+  </nav>
+{% endif %}
+{% if related_posts.size > 0 %}
+  <section class="connections"><h2>관련 글</h2>
+    <ul class="recent">{% for article in related_posts %}{% include plain-row.html post=article %}{% endfor %}</ul>
+  </section>
+{% endif %}
+<nav class="post-nav" aria-label="글 이동">
+  {% if page.previous %}<a href="{{ page.previous.url | relative_url }}"><small>← 이전 글</small>{{ page.previous.title | escape }}</a>{% endif %}
+  {% if page.next %}<a href="{{ page.next.url | relative_url }}"><small>다음 글 →</small>{{ page.next.title | escape }}</a>{% endif %}
+</nav>

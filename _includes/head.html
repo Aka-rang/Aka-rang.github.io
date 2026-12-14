@@ -1,0 +1,41 @@
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (function () {
+      const root = document.documentElement;
+      root.classList.add('js');
+      let mode;
+      try { mode = localStorage.getItem('aka-mode'); } catch (_) {}
+      root.dataset.mode = mode === 'light' ? 'light' : 'dark';
+    })();
+  </script>
+  {% seo title=false %}
+  <title>{% if page.title %}{{ page.title | escape }}{% if page.url != '/' %} | {{ site.title | escape }}{% endif %}{% else %}{{ site.title | escape }}{% endif %}</title>
+  {% unless page.image %}
+    <meta property="og:image" content="{{ site.social_preview_image | absolute_url | escape }}">
+    <meta name="twitter:image" content="{{ site.social_preview_image | absolute_url | escape }}">
+  {% endunless %}
+  <link rel="alternate" type="application/atom+xml" title="{{ site.title | escape }}" href="{{ '/feed.xml' | relative_url }}">
+  <link rel="icon" type="image/svg+xml" href="{{ '/assets/img/brand.svg' | relative_url }}">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="{{ '/assets/css/jekyll-theme-chirpy.css' | relative_url }}?v=20261214-ctf">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
+  <script defer src="{{ '/assets/js/site.js' | relative_url }}?v=20261214-mode"></script>
+  {% if page.layout == 'blog' or page.layout == 'writeups' %}
+    <script defer src="{{ '/assets/js/catalog.js' | relative_url }}?v=20261214-ctf"></script>
+  {% endif %}
+  {% if page.layout == 'post' or page.layout == 'project' %}
+    <script defer src="{{ '/assets/js/reading.js' | relative_url }}"></script>
+  {% endif %}
+  {% if page.mermaid %}
+    <script defer src="{{ site.data.origin.cors.mermaid.js }}"></script>
+    <script defer src="{{ '/assets/js/mermaid-fallback.js' | relative_url }}"></script>
+  {% endif %}
+  {% if page.math %}
+    <script src="{{ '/assets/js/data/mathjax.js' | relative_url }}"></script>
+    <script async id="MathJax-script" src="{{ site.data.origin.cors.mathjax.js }}"></script>
+  {% endif %}
+  {% unless site.pwa.enabled %}<script defer src="{{ '/assets/js/pwa-cache-reset.js' | relative_url }}"></script>{% endunless %}
+</head>

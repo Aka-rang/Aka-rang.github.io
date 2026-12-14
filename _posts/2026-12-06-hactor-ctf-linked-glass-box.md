@@ -1,4 +1,6 @@
 ---
+section: ctf
+description: "화이트박스 AES 구현에서 테이블과 외부 인코딩의 관계를 분석하고 계산 결과를 검증한다."
 title: "연결된 유리 상자"
 date: 2026-12-06 00:00:00 +0900
 categories: [ctf, crypto]

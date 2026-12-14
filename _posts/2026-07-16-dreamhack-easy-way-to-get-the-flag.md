@@ -1,4 +1,6 @@
 ---
+section: ctf
+description: "화면에 표시된 숫자와 HTTP 응답을 비교하면서 처음 세운 가설을 수정한 과정을 기록한다."
 title: "[DreamHack] Easy Way to Get the Flag 풀이"
 date: 2026-07-16 11:35:02 +0900
 categories: [study, dreamhack]

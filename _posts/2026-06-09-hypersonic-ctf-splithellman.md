@@ -1,4 +1,6 @@
 ---
+section: ctf
+description: "두 통신 주체가 사용하는 키 교환 방식과 서로 다른 파라미터가 갖는 의미를 짚는다."
 title: "[Hypersonic CTF] SplitHellman Writeup"
 date: 2026-06-09 00:00:00 +0900
 categories: [ctf, pwn]

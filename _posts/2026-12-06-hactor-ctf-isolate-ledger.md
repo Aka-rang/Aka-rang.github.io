@@ -1,4 +1,6 @@
 ---
+section: ctf
+description: "V8 배열의 길이 불일치와 네이티브 권한 검증 과정을 살펴보고 참조 풀이와 참가팀의 접근을 비교한다."
 title: "Isolate Ledger"
 date: 2026-12-06 00:00:00 +0900
 categories: [ctf, pwn]

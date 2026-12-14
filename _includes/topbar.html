@@ -1,50 +1,37 @@
-<!-- The Top Bar -->
-
-<header id="topbar-wrapper" class="flex-shrink-0" aria-label="Top Bar">
-  <div id="topbar" class="d-flex align-items-center justify-content-between px-lg-3 h-100">
-    <nav id="breadcrumb" aria-label="Breadcrumb">
-      {% assign paths = page.url | split: '/' %}
-
-      {% if paths.size == 0 or page.layout == 'home' %}
-        <span>{{ site.data.locales[include.lang].tabs.home | capitalize }}</span>
-      {% else %}
-        {% for item in paths %}
-          {% if forloop.first %}
-            <span>
-              <a href="{{ '/' | relative_url }}">
-                {{- site.data.locales[include.lang].tabs.home | capitalize -}}
-              </a>
-            </span>
-          {% elsif forloop.last %}
-            {% if page.collection == 'tabs' %}
-              <span>{{ site.data.locales[include.lang].tabs[item] | default: page.title }}</span>
-            {% else %}
-              <span>{{ page.title }}</span>
-            {% endif %}
-          {% elsif page.layout == 'category' or page.layout == 'tag' %}
-            <span>
-              <a href="{{ item | append: '/' | relative_url }}">
-                {{- site.data.locales[include.lang].tabs[item] | default: page.title -}}
-              </a>
-            </span>
-          {% endif %}
-        {% endfor %}
-      {% endif %}
+{% assign current = page.nav | default: 'blog' %}
+{% if page.layout == 'project' %}{% assign current = 'projects' %}
+{% elsif page.layout == 'post' and page.section == 'ctf' %}{% assign current = 'writeups' %}{% endif %}
+<header class="mast">
+  <div class="wrap nav-bar">
+    <a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/assets/img/brand.svg' | relative_url }}" width="33" height="33" alt="">Aka-rang</a>
+    <button type="button" class="mobile-menu icon-button" aria-controls="navigation" aria-expanded="false" aria-label="메뉴 열기">{% include icon.html name='menu' %}</button>
+    <nav id="navigation" aria-label="주요 메뉴">
+      {% for link in site.data.navigation %}
+        <a href="{{ link.url | relative_url }}"{% if current == link.key %} aria-current="{% if link.url == page.url %}page{% else %}location{% endif %}"{% endif %}>{{ link.name }}</a>
+      {% endfor %}
     </nav>
-
-    <button type="button" id="sidebar-trigger" class="btn btn-link" aria-label="Sidebar">
-      <i class="fas fa-bars fa-fw"></i>
-    </button>
-
-    <div id="topbar-title">
-      {% if page.layout == 'home' %}
-        {{- site.data.locales[include.lang].title | default: site.title -}}
-      {% elsif page.collection == 'tabs' or page.layout == 'page' %}
-        {%- capture tab_key -%}{{ page.url | split: '/' }}{%- endcapture -%}
-        {{- site.data.locales[include.lang].tabs[tab_key] | default: page.title -}}
-      {% else %}
-        {{- site.data.locales[include.lang].layout[page.layout] | default: page.layout | capitalize -}}
-      {% endif %}
+    <div class="tools">
+      <form class="quick-search" role="search" action="{{ '/search/' | relative_url }}" aria-label="전체 글">
+        <button aria-label="검색">{% include icon.html name='search' %}</button>
+        <input type="search" name="q" placeholder="전체 글 검색" aria-label="전체 글 검색" autocomplete="off" aria-keyshortcuts="/">
+        <kbd>/</kbd>
+      </form>
+      <a class="mobile-search icon-button" href="{{ '/search/#search' | relative_url }}" aria-label="전체 글 검색">{% include icon.html name='search' %}</a>
+      <details class="mode-picker" data-choice="dark">
+        <summary class="icon-button" aria-label="화면 모드 선택" title="화면 모드 선택">
+          {% include icon.html name='sun' %}{% include icon.html name='moon' %}
+        </summary>
+        <div class="mode-options">
+          {% assign modes = 'light,dark' | split: ',' %}
+          {% assign labels = '라이트,다크' | split: ',' %}
+          {% assign icons = 'sun,moon' | split: ',' %}
+          {% for mode in modes %}
+            {% assign mode_icon = icons[forloop.index0] %}
+            <button type="button" data-mode-option="{{ mode }}" aria-pressed="false">{% include icon.html name=mode_icon %}{{ labels[forloop.index0] }}</button>
+          {% endfor %}
+        </div>
+      </details>
+      <a class="github icon-button" href="{{ site.social.links.first }}" aria-label="GitHub 프로필">{% include icon.html name='github' %}</a>
     </div>
   </div>
 </header>

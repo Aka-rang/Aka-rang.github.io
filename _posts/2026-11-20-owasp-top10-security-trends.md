@@ -1,4 +1,5 @@
 ---
+section: technology
 title: "OWASP Top 10 보안 동향 분석"
 description: "OWASP Top 10:2025의 접근 제어 실패를 중심으로 인증과 인가, IDOR·BOLA·BFLA, Next.js 사례와 대응 원칙을 정리한다."
 date: 2026-11-20 00:00:00 +0900

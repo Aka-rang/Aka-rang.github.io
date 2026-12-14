@@ -1,4 +1,6 @@
 ---
+section: ctf
+description: "NOR 연산으로 구성된 난독화 회로를 분석하고 논리식과 SAT 풀이로 검증 조건을 해석한다."
 title: "[Hypersonic CTF] NORfuscated Writeup"
 date: 2026-06-09 00:00:00 +0900
 categories: [ctf, reversing]

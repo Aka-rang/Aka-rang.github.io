@@ -1,0 +1,20 @@
+---
+layout: default
+---
+<div class="catalog">
+  {% include page-title.html %}
+  {% include explore.html %}
+  {% assign groups = site.data.catalog.studies | group_by: 'study_group' %}
+  {% for group in groups %}
+    <details class="group" id="{{ group.name | slugify }}" open>
+      <summary>{% include icon.html name='chevron' %}<h2>{{ group.name | escape }}</h2><span class="count">{{ group.items.size }}편</span></summary>
+      {% assign groups_inside = group.items | group_by_exp: 'post', 'post.study_category | default: post.study_level | default: "기타"' %}
+      {% for sub in groups_inside %}
+        <h3 class="group-subtitle">{{ sub.name | escape }} <small>{{ sub.items.size }}편</small></h3>
+        <ul class="recent">
+          {% for post in sub.items %}{% include plain-row.html post=post %}{% endfor %}
+        </ul>
+      {% endfor %}
+    </details>
+  {% endfor %}
+</div>

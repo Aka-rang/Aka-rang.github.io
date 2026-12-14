@@ -1,0 +1,4 @@
+<div class="section-head">
+  <h2>{% include icon.html name=include.icon %}{{ include.title }}</h2>
+  {% if include.url %}<a class="more" href="{{ include.url | relative_url }}">{{ include.label | default: '전체 보기' }} {% include icon.html name='arrow' %}</a>{% endif %}
+</div>

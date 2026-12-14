@@ -1,0 +1,5 @@
+- {key: home, name: 홈, url: /}
+- {key: blog, name: 글, url: /blog/}
+- {key: writeups, name: CTF·워게임, url: /writeups/}
+- {key: projects, name: 프로젝트, url: /projects/}
+- {key: about, name: 소개, url: /about/}

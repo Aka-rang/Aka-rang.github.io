@@ -1,4 +1,6 @@
 ---
+section: ctf
+description: "OCR 결과를 명령으로 읽는 가상 머신의 구조와 객체 수명 관리 문제를 분석한다."
 title: "[Hypersonic CTF] ocreader Writeup"
 date: 2026-06-09 00:00:00 +0900
 categories: [ctf, pwn]

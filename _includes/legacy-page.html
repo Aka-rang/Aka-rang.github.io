@@ -1,0 +1,12 @@
+<header class="page-title">
+  <h1>글 모음 <small>{{ paginator.page }} / {{ paginator.total_pages }}</small></h1>
+  <p><a class="inline-link" href="{{ '/search/' | relative_url }}">전체 글에서 검색하고 주제별로 보기 {% include icon.html name='arrow' %}</a></p>
+</header>
+<div class="narrow">
+  <div id="post-list">{% for post in paginator.posts %}{% include post-row.html post=post %}{% endfor %}</div>
+  <nav class="pager" aria-label="글 모음 페이지">
+    {% if paginator.page == 2 %}<a href="{{ '/search/' | relative_url }}">처음 글 목록</a>{% else %}<a href="{{ paginator.previous_page_path | relative_url }}">이전</a>{% endif %}
+    <span>{{ paginator.page }} / {{ paginator.total_pages }}</span>
+    {% if paginator.next_page %}<a href="{{ paginator.next_page_path | relative_url }}">다음</a>{% endif %}
+  </nav>
+</div>

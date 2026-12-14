@@ -1,0 +1,7 @@
+<nav class="explore" aria-label="글 탐색">
+  <a href="{{ '/blog/' | relative_url }}"{% if page.url == '/blog/' %} aria-current="page"{% endif %}>전체 글</a>
+  <a href="{{ '/study/' | relative_url }}"{% if page.url == '/study/' %} aria-current="page"{% endif %}>활동 모음</a>
+  <a href="{{ '/tags/' | relative_url }}"{% if page.url == '/tags/' %} aria-current="page"{% endif %}>태그</a>
+  <a href="{{ '/categories/' | relative_url }}"{% if page.url == '/categories/' %} aria-current="page"{% endif %}>카테고리</a>
+  <a href="{{ '/archives/' | relative_url }}"{% if page.url == '/archives/' %} aria-current="page"{% endif %}>연도별 글</a>
+</nav>

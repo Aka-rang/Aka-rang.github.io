@@ -1,0 +1,43 @@
+year: 2026
+markers:
+  최종 1위: { icon: trophy, kind: first, label: 1위 }
+  최종 2위: { icon: medal, kind: second, label: 2위 }
+  우수상: { icon: medal, kind: award, label: 우수상 }
+  본선 진출: { icon: flag, kind: finalist }
+
+events:
+  - month: 6
+    name: Hypersonic CTF
+    detail: HSPACE Club 리그 예선
+    result: 최종 7위
+    group: Hypersonic CTF (2026.06.07)
+  - month: 6
+    name: boro CTF 2026
+    detail: Open Division
+    result: 세계 6위
+  - month: 7
+    name: 경기대 × 국민대 × 중앙대 연합 CTF
+    result: 최종 1위
+  - month: 8
+    name: Hacksium 부산
+    result: 본선 진출
+  - month: 10
+    name: 대전대학교 화이트해커 경진대회
+    result: 최종 2위
+  - month: 10
+    name: 제4회 2026 충청권 바이오헬스 사이버보안 경진대회
+    result: 최종 4위
+  - month: 11
+    name: 영남권 사이버 공격 방어 대회
+    result: 우수상
+  - month: 11
+    name: AUTOHACK
+    result: 최종 2위
+  - month: 11
+    name: N0v4CTF
+    result: 최종 1위
+    review: /posts/n0v4ctf-2026-caffeineaddiction/
+  - month: 12
+    name: LISAthon – ADAPT 2026
+    detail: 본선 일정 12월 15~16일
+    result: 본선 진출

@@ -1,4 +1,6 @@
 ---
+section: ctf
+description: "손상된 디스크에서 복원한 승인 기록과 실행 흔적, 배포 이력을 하나의 사건으로 연결하는 10단계 포렌식 풀이를 담았다."
 title: "CASE-R248"
 date: 2026-12-06 00:00:00 +0900
 categories: [ctf, forensics]

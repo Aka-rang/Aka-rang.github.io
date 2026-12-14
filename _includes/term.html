@@ -1,0 +1,8 @@
+<div class="catalog" id="page-{{ page.layout }}">
+  <header class="page-title">
+    <p class="kicker">{{ include.name }} · {{ page.posts.size }}편</p>
+    <h1>{{ page.title | escape }}</h1>
+  </header>
+  {% include explore.html %}
+  {% for post in page.posts %}{% include post-row.html post=post %}{% endfor %}
+</div>

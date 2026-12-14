@@ -1,4 +1,6 @@
 ---
+section: ctf
+description: "ZIP의 압축을 풀고 파일을 읽는 서비스에서 심볼릭 링크가 어떻게 해석되는지 정리한다."
 title: "[DreamHack] .zip-reader 풀이"
 date: 2026-07-16 10:39:13 +0900
 categories: [study, dreamhack]

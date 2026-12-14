@@ -1,4 +1,6 @@
 ---
+section: ctf
+description: "사용자 조회 요청이 내부 API로 전달되는 과정을 따라가며 경로 처리의 차이를 살펴본다."
 title: "[DreamHack] pathtraversal 풀이"
 date: 2026-07-16 12:13:53 +0900
 categories: [study, dreamhack]

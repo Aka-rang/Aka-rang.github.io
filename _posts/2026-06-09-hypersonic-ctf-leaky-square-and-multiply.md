@@ -1,4 +1,6 @@
 ---
+section: ctf
+description: "RSA 복호화 중에 측정한 파형을 바탕으로 제곱과 곱셈 연산의 흔적을 구분한다."
 title: "[Hypersonic CTF] Leaky Square-and-Multiply Writeup"
 date: 2026-06-09 00:00:00 +0900
 categories: [ctf, crypto]
