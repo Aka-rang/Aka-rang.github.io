@@ -3,6 +3,7 @@ markers:
   최종 1위: { icon: trophy, kind: first, label: 1위 }
   최종 2위: { icon: medal, kind: second, label: 2위 }
   우수상: { icon: medal, kind: award, label: 우수상 }
+  장려상: { icon: medal, kind: award, label: 장려상 }
   본선 진출: { icon: flag, kind: finalist }
 
 events:
@@ -39,5 +40,4 @@ events:
     review: /posts/n0v4ctf-2026-caffeineaddiction/
   - month: 12
     name: LISAthon – ADAPT 2026
-    detail: 본선 일정 12월 15~16일
-    result: 본선 진출
+    result: 장려상
