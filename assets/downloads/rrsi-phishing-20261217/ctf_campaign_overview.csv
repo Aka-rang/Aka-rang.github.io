@@ -1,0 +1,6 @@
+﻿campaign,real_terminal_rows,request_jsonl_rows,denied_jsonl_requests,actual_request_records,known_jsonl_tokens,unknown_jsonl_usage,measured_candidate_edits
+hskf-20261126-01,6,83,0,83,190221,0,0
+hskf-20261126-02,5,91,0,91,218571,0,0
+hskf-20261126-03,5,64,2,62,122739,1,0
+hskf-20261126-04,1,1,1,0,0,0,0
+hskf-20261126-05,45,787,0,787,2691939,1,0

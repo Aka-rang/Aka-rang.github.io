@@ -1,0 +1,521 @@
+{
+  "study_id": "defensive-rrsi-20261217-04",
+  "complete": true,
+  "arms": {
+    "A": {
+      "n": 120,
+      "correct": 69,
+      "accuracy": 0.575,
+      "accuracy_ci": [
+        0.425,
+        0.7166666666666667
+      ],
+      "macro_f1": 0.5749704840613932,
+      "mean_tokens": 365.35,
+      "median_tokens": 365.0,
+      "mean_input_tokens": 358,
+      "mean_output_tokens": 7.35,
+      "mean_wall_s": 0.7313901183297276,
+      "median_wall_s": 0.7326536499895155,
+      "mean_provider_s": 0.7176386608666667,
+      "invalid": 0,
+      "phishing_recall": 0.5666666666666667,
+      "legitimate_false_positive_rate": 0.4166666666666667,
+      "confusion": {
+        "phishing": {
+          "phishing": 34,
+          "legitimate": 26,
+          "null": 0
+        },
+        "legitimate": {
+          "phishing": 25,
+          "legitimate": 35,
+          "null": 0
+        }
+      }
+    },
+    "B": {
+      "n": 120,
+      "correct": 67,
+      "accuracy": 0.5583333333333333,
+      "accuracy_ci": [
+        0.4083333333333333,
+        0.7
+      ],
+      "macro_f1": 0.5583026599069381,
+      "mean_tokens": 1071.2333333333333,
+      "median_tokens": 1070.0,
+      "mean_input_tokens": 1050,
+      "mean_output_tokens": 21.233333333333334,
+      "mean_wall_s": 2.162816252496365,
+      "median_wall_s": 2.1534221000038087,
+      "mean_provider_s": 2.11966722245,
+      "invalid": 0,
+      "phishing_recall": 0.5666666666666667,
+      "legitimate_false_positive_rate": 0.45,
+      "confusion": {
+        "phishing": {
+          "phishing": 34,
+          "legitimate": 26,
+          "null": 0
+        },
+        "legitimate": {
+          "phishing": 27,
+          "legitimate": 33,
+          "null": 0
+        }
+      }
+    },
+    "C1": {
+      "n": 120,
+      "correct": 71,
+      "accuracy": 0.5916666666666667,
+      "accuracy_ci": [
+        0.45,
+        0.7333333333333333
+      ],
+      "macro_f1": 0.5916383082158483,
+      "mean_tokens": 365.40833333333336,
+      "median_tokens": 365.0,
+      "mean_input_tokens": 358,
+      "mean_output_tokens": 7.408333333333333,
+      "mean_wall_s": 0.7295890475007278,
+      "median_wall_s": 0.7283394499972928,
+      "mean_provider_s": 0.713638587,
+      "invalid": 0,
+      "phishing_recall": 0.6,
+      "legitimate_false_positive_rate": 0.4166666666666667,
+      "confusion": {
+        "phishing": {
+          "phishing": 36,
+          "legitimate": 24,
+          "null": 0
+        },
+        "legitimate": {
+          "phishing": 25,
+          "legitimate": 35,
+          "null": 0
+        }
+      }
+    },
+    "C2": {
+      "n": 120,
+      "correct": 73,
+      "accuracy": 0.6083333333333333,
+      "accuracy_ci": [
+        0.4666666666666667,
+        0.7416666666666667
+      ],
+      "macro_f1": 0.6080883885761934,
+      "mean_tokens": 365.48333333333335,
+      "median_tokens": 365.0,
+      "mean_input_tokens": 358,
+      "mean_output_tokens": 7.483333333333333,
+      "mean_wall_s": 0.7300230466673383,
+      "median_wall_s": 0.7284716999856755,
+      "mean_provider_s": 0.7138912836,
+      "invalid": 0,
+      "phishing_recall": 0.6333333333333333,
+      "legitimate_false_positive_rate": 0.4166666666666667,
+      "confusion": {
+        "phishing": {
+          "phishing": 38,
+          "legitimate": 22,
+          "null": 0
+        },
+        "legitimate": {
+          "phishing": 25,
+          "legitimate": 35,
+          "null": 0
+        }
+      }
+    }
+  },
+  "comparisons": {
+    "mean(C1,C2)-A": {
+      "difference": 0.024999999999999998,
+      "ci": [
+        0.0,
+        0.058333333333333334
+      ],
+      "tasks": 40,
+      "per_task": {
+        "cfc7d96111007e55": 0.0,
+        "26cd54a88075dd36": 0.0,
+        "f3618c875adc2854": 0.0,
+        "21abfa7a24eaa4a3": 0.0,
+        "44d213b4f70571a9": 0.0,
+        "2464d943ad9ededf": 0.0,
+        "e3b2630aa1262abd": 0.0,
+        "6b0ee86864a4738e": 0.0,
+        "e2513eb7d38e9e23": 0.0,
+        "2d336a4ba800d2b2": 0.0,
+        "655ce02105ffd387": 0.16666666666666666,
+        "c96e5de4017ff7c2": 0.0,
+        "e40c214e679f32af": 0.0,
+        "7da78a9d9115382b": 0.0,
+        "4b1dd002e434e7ed": 0.0,
+        "362950a0ff8ff53d": 0.0,
+        "55864c544ab21203": 0.0,
+        "9ff3bb205c40254a": 0.3333333333333333,
+        "52b74b22433b82db": 0.0,
+        "db62c438c40115f4": 0.0,
+        "797b2aa28982ae91": 0.0,
+        "954c190aaa2f09dc": 0.0,
+        "4de5954374567530": 0.0,
+        "04609cdf3124b87c": 0.0,
+        "ff037205f6ee1de2": 0.0,
+        "a6546f22cfa0266e": 0.0,
+        "38447e2319ad5d0d": 0.0,
+        "3d9ff95bac6c0e3f": 0.0,
+        "ac03f295a58203f4": 0.0,
+        "ffed66b212b54c54": 0.0,
+        "26143cb95fd76e53": 0.0,
+        "a17fe2cd92cea709": 0.0,
+        "74e2ecd5f2e99081": 0.0,
+        "e89a3b192398ae8d": 0.0,
+        "ea38a987639231a2": 0.0,
+        "c17c786dd3cb0a9e": 0.0,
+        "d36dfd6b7d403c2e": 0.0,
+        "e7d5a89fc1b7552b": 0.0,
+        "47f231f6607f0b59": 0.0,
+        "198bcb38769a9549": 0.5
+      }
+    },
+    "B-A": {
+      "difference": -0.016666666666666666,
+      "ci": [
+        -0.05,
+        0.016666666666666666
+      ],
+      "tasks": 40,
+      "per_task": {
+        "cfc7d96111007e55": 0.0,
+        "26cd54a88075dd36": 0.0,
+        "f3618c875adc2854": 0.0,
+        "21abfa7a24eaa4a3": 0.0,
+        "44d213b4f70571a9": 0.0,
+        "2464d943ad9ededf": 0.0,
+        "e3b2630aa1262abd": 0.3333333333333333,
+        "6b0ee86864a4738e": -0.3333333333333333,
+        "e2513eb7d38e9e23": 0.0,
+        "2d336a4ba800d2b2": 0.0,
+        "655ce02105ffd387": 0.0,
+        "c96e5de4017ff7c2": 0.0,
+        "e40c214e679f32af": 0.0,
+        "7da78a9d9115382b": 0.0,
+        "4b1dd002e434e7ed": 0.0,
+        "362950a0ff8ff53d": 0.0,
+        "55864c544ab21203": 0.0,
+        "9ff3bb205c40254a": -0.3333333333333333,
+        "52b74b22433b82db": 0.0,
+        "db62c438c40115f4": 0.0,
+        "797b2aa28982ae91": 0.0,
+        "954c190aaa2f09dc": 0.0,
+        "4de5954374567530": -0.3333333333333333,
+        "04609cdf3124b87c": 0.0,
+        "ff037205f6ee1de2": 0.0,
+        "a6546f22cfa0266e": 0.0,
+        "38447e2319ad5d0d": 0.0,
+        "3d9ff95bac6c0e3f": 0.0,
+        "ac03f295a58203f4": 0.0,
+        "ffed66b212b54c54": 0.0,
+        "26143cb95fd76e53": 0.0,
+        "a17fe2cd92cea709": 0.0,
+        "74e2ecd5f2e99081": 0.0,
+        "e89a3b192398ae8d": 0.0,
+        "ea38a987639231a2": 0.0,
+        "c17c786dd3cb0a9e": 0.0,
+        "d36dfd6b7d403c2e": 0.0,
+        "e7d5a89fc1b7552b": 0.0,
+        "47f231f6607f0b59": 0.0,
+        "198bcb38769a9549": 0.0
+      }
+    },
+    "C1-A": {
+      "difference": 0.016666666666666666,
+      "ci": [
+        0.0,
+        0.041666666666666664
+      ],
+      "tasks": 40,
+      "per_task": {
+        "cfc7d96111007e55": 0.0,
+        "26cd54a88075dd36": 0.0,
+        "f3618c875adc2854": 0.0,
+        "21abfa7a24eaa4a3": 0.0,
+        "44d213b4f70571a9": 0.0,
+        "2464d943ad9ededf": 0.0,
+        "e3b2630aa1262abd": 0.0,
+        "6b0ee86864a4738e": 0.0,
+        "e2513eb7d38e9e23": 0.0,
+        "2d336a4ba800d2b2": 0.0,
+        "655ce02105ffd387": 0.0,
+        "c96e5de4017ff7c2": 0.0,
+        "e40c214e679f32af": 0.0,
+        "7da78a9d9115382b": 0.0,
+        "4b1dd002e434e7ed": 0.0,
+        "362950a0ff8ff53d": 0.0,
+        "55864c544ab21203": 0.0,
+        "9ff3bb205c40254a": 0.3333333333333333,
+        "52b74b22433b82db": 0.0,
+        "db62c438c40115f4": 0.0,
+        "797b2aa28982ae91": 0.0,
+        "954c190aaa2f09dc": 0.0,
+        "4de5954374567530": 0.0,
+        "04609cdf3124b87c": 0.0,
+        "ff037205f6ee1de2": 0.0,
+        "a6546f22cfa0266e": 0.0,
+        "38447e2319ad5d0d": 0.0,
+        "3d9ff95bac6c0e3f": 0.0,
+        "ac03f295a58203f4": 0.0,
+        "ffed66b212b54c54": 0.0,
+        "26143cb95fd76e53": 0.0,
+        "a17fe2cd92cea709": 0.0,
+        "74e2ecd5f2e99081": 0.0,
+        "e89a3b192398ae8d": 0.0,
+        "ea38a987639231a2": 0.0,
+        "c17c786dd3cb0a9e": 0.0,
+        "d36dfd6b7d403c2e": 0.0,
+        "e7d5a89fc1b7552b": 0.0,
+        "47f231f6607f0b59": 0.0,
+        "198bcb38769a9549": 0.3333333333333333
+      }
+    },
+    "C2-A": {
+      "difference": 0.03333333333333333,
+      "ci": [
+        0.0,
+        0.075
+      ],
+      "tasks": 40,
+      "per_task": {
+        "cfc7d96111007e55": 0.0,
+        "26cd54a88075dd36": 0.0,
+        "f3618c875adc2854": 0.0,
+        "21abfa7a24eaa4a3": 0.0,
+        "44d213b4f70571a9": 0.0,
+        "2464d943ad9ededf": 0.0,
+        "e3b2630aa1262abd": 0.0,
+        "6b0ee86864a4738e": 0.0,
+        "e2513eb7d38e9e23": 0.0,
+        "2d336a4ba800d2b2": 0.0,
+        "655ce02105ffd387": 0.3333333333333333,
+        "c96e5de4017ff7c2": 0.0,
+        "e40c214e679f32af": 0.0,
+        "7da78a9d9115382b": 0.0,
+        "4b1dd002e434e7ed": 0.0,
+        "362950a0ff8ff53d": 0.0,
+        "55864c544ab21203": 0.0,
+        "9ff3bb205c40254a": 0.3333333333333333,
+        "52b74b22433b82db": 0.0,
+        "db62c438c40115f4": 0.0,
+        "797b2aa28982ae91": 0.0,
+        "954c190aaa2f09dc": 0.0,
+        "4de5954374567530": 0.0,
+        "04609cdf3124b87c": 0.0,
+        "ff037205f6ee1de2": 0.0,
+        "a6546f22cfa0266e": 0.0,
+        "38447e2319ad5d0d": 0.0,
+        "3d9ff95bac6c0e3f": 0.0,
+        "ac03f295a58203f4": 0.0,
+        "ffed66b212b54c54": 0.0,
+        "26143cb95fd76e53": 0.0,
+        "a17fe2cd92cea709": 0.0,
+        "74e2ecd5f2e99081": 0.0,
+        "e89a3b192398ae8d": 0.0,
+        "ea38a987639231a2": 0.0,
+        "c17c786dd3cb0a9e": 0.0,
+        "d36dfd6b7d403c2e": 0.0,
+        "e7d5a89fc1b7552b": 0.0,
+        "47f231f6607f0b59": 0.0,
+        "198bcb38769a9549": 0.6666666666666666
+      }
+    }
+  },
+  "conditional_efficiency": {
+    "B-A": {
+      "both_success_n": 65,
+      "mean_token_difference": 705.9538461538461,
+      "mean_wall_difference_s": 1.441683083080436
+    },
+    "C1-A": {
+      "both_success_n": 69,
+      "mean_token_difference": 0.10144927536231885,
+      "mean_wall_difference_s": 0.005804611601110926
+    },
+    "C2-A": {
+      "both_success_n": 68,
+      "mean_token_difference": 0.058823529411764705,
+      "mean_wall_difference_s": 0.0037847352993113045
+    }
+  },
+  "by_role": {
+    "compatibility": {
+      "requests": 3,
+      "tokens": 905,
+      "request_wall_s": 3.0342091000056826
+    },
+    "critic": {
+      "requests": 11,
+      "tokens": 2249,
+      "request_wall_s": 12.978618999943137
+    },
+    "proposer": {
+      "requests": 24,
+      "tokens": 27951,
+      "request_wall_s": 43.58974569995189
+    },
+    "selector": {
+      "requests": 120,
+      "tokens": 40864,
+      "request_wall_s": 90.35173970024334
+    },
+    "solver": {
+      "requests": 985,
+      "tokens": 363746,
+      "request_wall_s": 698.9750572012272
+    },
+    "warmup": {
+      "requests": 1,
+      "tokens": 24,
+      "request_wall_s": 0.9363985999953002
+    }
+  },
+  "phases": {
+    "research": {
+      "requests": 424,
+      "tokens": 175642,
+      "wall_s": 330.97901030030334
+    },
+    "final_test": {
+      "requests": 720,
+      "tokens": 260097,
+      "wall_s": 518.8867590010632
+    }
+  },
+  "research_tokens": 175642,
+  "campaign_tokens": 435739,
+  "campaign_requests": 1144,
+  "prior_preparation_known_tokens": 61325,
+  "diagnostic_tokens": 1618,
+  "all_new_work_known_tokens": 498682,
+  "prior_unknown_requests": 1,
+  "selected": {
+    "C1": {
+      "checkpoint": 2,
+      "rules": [
+        "Classify the supplied website feature vector as phishing or legitimate. Combine the available evidence and make the best binary decision."
+      ],
+      "validation_accuracy": 0.8,
+      "validation_tokens": 365.1,
+      "ablation_rules": null
+    },
+    "C2": {
+      "checkpoint": 2,
+      "rules": [
+        "Classify the supplied website feature vector as phishing or legitimate. Combine the available evidence and make the best binary decision."
+      ],
+      "validation_accuracy": 0.8,
+      "validation_tokens": 365.2,
+      "ablation_rules": null
+    }
+  },
+  "candidate_counts": {
+    "gate_rejected": 21,
+    "evaluated_not_selected": 3
+  },
+  "gate_counts": {
+    "edit_validation": 12,
+    "critic_llm": 8,
+    "unchanged": 1
+  },
+  "source": {
+    "url": "https://archive.ics.uci.edu/static/public/327/phishing+websites.zip",
+    "zip_sha256": "514f582cb44cba17251baf1d59f64cddff16efa2b644d091ce8d2a1e8d492940",
+    "arff_sha256": "3bcf93b1612306537ee2737751f1bac185b2a77886ab376644c3bf0c7f7cb3e6",
+    "arff_member": "Training Dataset.arff",
+    "raw_rows": 11055,
+    "unique_feature_vectors": 5785,
+    "conflicting_vectors_excluded": 64,
+    "eligible_unique_vectors": 5721,
+    "license": "CC BY 4.0",
+    "citation": "Mohammad, R. & McCluskey, L. (2012). Phishing Websites. UCI. doi:10.24432/C51W2X",
+    "split_sizes": {
+      "pilot": 5,
+      "evolve": 20,
+      "validation": 10,
+      "test": 40
+    },
+    "feature_names": [
+      "having_IP_Address",
+      "URL_Length",
+      "Shortining_Service",
+      "having_At_Symbol",
+      "double_slash_redirecting",
+      "Prefix_Suffix",
+      "having_Sub_Domain",
+      "SSLfinal_State",
+      "Domain_registeration_length",
+      "Favicon",
+      "port",
+      "HTTPS_token",
+      "Request_URL",
+      "URL_of_Anchor",
+      "Links_in_tags",
+      "SFH",
+      "Submitting_to_email",
+      "Abnormal_URL",
+      "Redirect",
+      "on_mouseover",
+      "RightClick",
+      "popUpWidnow",
+      "Iframe",
+      "age_of_domain",
+      "DNSRecord",
+      "web_traffic",
+      "Page_Rank",
+      "Google_Index",
+      "Links_pointing_to_page",
+      "Statistical_report"
+    ]
+  },
+  "calibration": {
+    "delta": 0.040825,
+    "z": 2.0,
+    "sd_null": 0.020412,
+    "sd_null_bootstrap": 0.041387,
+    "se_bootstrap": 0.016896,
+    "method": "repeated base evaluations",
+    "n_evals": 3,
+    "k": 2,
+    "n_tasks": 20,
+    "S_base": 0.575,
+    "C_base": 365.3,
+    "S_per_eval": [
+      0.575,
+      0.575,
+      0.6
+    ],
+    "max_abs_diff": 0.025000000000000022
+  },
+  "model": {
+    "model": "qwen2.5:3b",
+    "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen2",
+      "families": [
+        "qwen2"
+      ],
+      "parameter_size": "3.1B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 32768,
+      "embedding_length": 2048
+    },
+    "runtime": {
+      "version": "0.31.1"
+    }
+  }
+}

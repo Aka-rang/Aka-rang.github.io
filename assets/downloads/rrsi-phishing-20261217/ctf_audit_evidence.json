@@ -1,0 +1,873 @@
+{
+  "schema": 1,
+  "audit_date": "2026-12-17",
+  "audit_mode": "read-only original evidence; copied SQLite snapshots; no CTF agents or models executed",
+  "campaign": "hskf-20261126-05",
+  "campaign_overview": [
+    {
+      "campaign": "hskf-20261126-01",
+      "episode_rows": 6,
+      "real_terminal_rows": 6,
+      "request_jsonl_rows": 83,
+      "denied_jsonl_requests": 0,
+      "actual_request_records": 83,
+      "known_jsonl_tokens": 190221,
+      "unknown_jsonl_usage": 0,
+      "jsonl_request_states": {
+        "committed": 83
+      },
+      "splits": {
+        "evolve": 1,
+        "pilot": 5
+      },
+      "jobs": {
+        "base": 1,
+        "pilot": 5
+      },
+      "measured_candidate_edits": 0,
+      "history_files": [],
+      "ledger": {
+        "quick_check": "ok",
+        "request_states": {
+          "committed": 83
+        },
+        "roles": {
+          "connection_check": 2,
+          "solver": 81
+        },
+        "known_tokens": 190221,
+        "unknown_usage_requests": 0,
+        "pending_reserved_tokens": 0,
+        "known_request_wall_s": 206.3519999999985,
+        "unknown_wall_requests": 0,
+        "known_money_requests": 0,
+        "episode_statuses": {
+          "completed": 8,
+          "interrupted": 1
+        },
+        "tool_calls": 79,
+        "source_hashes": {
+          "ledger.sqlite3": "808035eee8910d29cf08bc2b58c355f61dfaf00e275b478152e67cf25062f1b8"
+        },
+        "original_unchanged": true
+      }
+    },
+    {
+      "campaign": "hskf-20261126-02",
+      "episode_rows": 5,
+      "real_terminal_rows": 5,
+      "request_jsonl_rows": 91,
+      "denied_jsonl_requests": 0,
+      "actual_request_records": 91,
+      "known_jsonl_tokens": 218571,
+      "unknown_jsonl_usage": 0,
+      "jsonl_request_states": {
+        "committed": 91
+      },
+      "splits": {
+        "pilot": 5
+      },
+      "jobs": {
+        "pilot": 5
+      },
+      "measured_candidate_edits": 0,
+      "history_files": [],
+      "ledger": {
+        "quick_check": "ok",
+        "request_states": {
+          "committed": 91
+        },
+        "roles": {
+          "connection_check": 2,
+          "solver": 89
+        },
+        "known_tokens": 218571,
+        "unknown_usage_requests": 0,
+        "pending_reserved_tokens": 0,
+        "known_request_wall_s": 146.69900000001508,
+        "unknown_wall_requests": 0,
+        "known_money_requests": 0,
+        "episode_statuses": {
+          "completed": 7
+        },
+        "tool_calls": 88,
+        "source_hashes": {
+          "ledger.sqlite3": "f484867d8af1d94b082ed18d4e11b9c5a6d32de0e97df50d982b712af3ea36b2"
+        },
+        "original_unchanged": true
+      }
+    },
+    {
+      "campaign": "hskf-20261126-03",
+      "episode_rows": 5,
+      "real_terminal_rows": 5,
+      "request_jsonl_rows": 64,
+      "denied_jsonl_requests": 2,
+      "actual_request_records": 62,
+      "known_jsonl_tokens": 122739,
+      "unknown_jsonl_usage": 1,
+      "jsonl_request_states": {
+        "committed": 62,
+        "budget_denied": 2
+      },
+      "splits": {
+        "pilot": 5
+      },
+      "jobs": {
+        "pilot": 5
+      },
+      "measured_candidate_edits": 0,
+      "history_files": [],
+      "ledger": {
+        "quick_check": "ok",
+        "request_states": {
+          "committed": 62
+        },
+        "roles": {
+          "solver": 62
+        },
+        "known_tokens": 122739,
+        "unknown_usage_requests": 1,
+        "pending_reserved_tokens": 0,
+        "known_request_wall_s": 143.5909999999949,
+        "unknown_wall_requests": 1,
+        "known_money_requests": 0,
+        "episode_statuses": {
+          "completed": 5
+        },
+        "tool_calls": 59,
+        "source_hashes": {
+          "ledger.sqlite3": "ee74c5b50e5e8eb560eb4939c46538db219eaea58e950e065848621645d18653",
+          "ledger.sqlite3-wal": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "ledger.sqlite3-shm": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+        },
+        "original_unchanged": true
+      }
+    },
+    {
+      "campaign": "hskf-20261126-04",
+      "episode_rows": 1,
+      "real_terminal_rows": 1,
+      "request_jsonl_rows": 1,
+      "denied_jsonl_requests": 1,
+      "actual_request_records": 0,
+      "known_jsonl_tokens": 0,
+      "unknown_jsonl_usage": 0,
+      "jsonl_request_states": {
+        "budget_denied": 1
+      },
+      "splits": {
+        "pilot": 1
+      },
+      "jobs": {
+        "pilot": 1
+      },
+      "measured_candidate_edits": 0,
+      "history_files": [],
+      "ledger": {
+        "quick_check": "ok",
+        "request_states": {},
+        "roles": {},
+        "known_tokens": 0,
+        "unknown_usage_requests": 0,
+        "pending_reserved_tokens": 0,
+        "known_request_wall_s": 0,
+        "unknown_wall_requests": 0,
+        "known_money_requests": 0,
+        "episode_statuses": {
+          "completed": 1
+        },
+        "tool_calls": 0,
+        "source_hashes": {
+          "ledger.sqlite3": "00aa66c7a65ca8b4342ede3aff846d13f1f97202b6d13affa072eaeb3fe581dc",
+          "ledger.sqlite3-wal": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "ledger.sqlite3-shm": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+        },
+        "original_unchanged": true
+      }
+    },
+    {
+      "campaign": "hskf-20261126-05",
+      "episode_rows": 45,
+      "real_terminal_rows": 45,
+      "request_jsonl_rows": 787,
+      "denied_jsonl_requests": 0,
+      "actual_request_records": 787,
+      "known_jsonl_tokens": 2691939,
+      "unknown_jsonl_usage": 1,
+      "jsonl_request_states": {
+        "committed": 786,
+        "request_sent": 1
+      },
+      "splits": {
+        "evolve": 40,
+        "pilot": 5
+      },
+      "jobs": {
+        "base": 40,
+        "pilot": 5
+      },
+      "measured_candidate_edits": 0,
+      "history_files": [
+        {
+          "path": "runs/hskf-20261126-05/search-01/core_runs/ctf/history.jsonl",
+          "records": 1,
+          "measured_edits": 0,
+          "sha256": "a772db96a84a33bdd8cf0056088d501caedbcd943e72c69a4a4cbd90ff3042f3"
+        }
+      ],
+      "ledger": {
+        "quick_check": "ok",
+        "request_states": {
+          "committed": 786,
+          "request_sent": 1
+        },
+        "roles": {
+          "solver": 787
+        },
+        "known_tokens": 2691939,
+        "unknown_usage_requests": 1,
+        "pending_reserved_tokens": 9724,
+        "known_request_wall_s": 1442.6440000000657,
+        "unknown_wall_requests": 1,
+        "known_money_requests": 0,
+        "episode_statuses": {
+          "completed": 45,
+          "running": 1
+        },
+        "tool_calls": 752,
+        "source_hashes": {
+          "ledger.sqlite3": "7f8f7828b706b6e995c0239736d6cbd7b86c779851ac739db0fce104af85fbc9",
+          "ledger.sqlite3-wal": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "ledger.sqlite3-shm": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+        },
+        "original_unchanged": true
+      }
+    }
+  ],
+  "ledger": {
+    "quick_check": "ok",
+    "request_states": {
+      "committed": 786,
+      "request_sent": 1
+    },
+    "roles": {
+      "solver": 787
+    },
+    "known_tokens": 2691939,
+    "unknown_usage_requests": 1,
+    "pending_reserved_tokens": 9724,
+    "known_request_wall_s": 1442.6440000000657,
+    "unknown_wall_requests": 1,
+    "known_money_requests": 0,
+    "episode_statuses": {
+      "completed": 45,
+      "running": 1
+    },
+    "tool_calls": 752,
+    "source_hashes": {
+      "ledger.sqlite3": "7f8f7828b706b6e995c0239736d6cbd7b86c779851ac739db0fce104af85fbc9",
+      "ledger.sqlite3-wal": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ledger.sqlite3-shm": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    "original_unchanged": true
+  },
+  "request_jsonl_matches_database": true,
+  "raw_status_and_token_issues": [],
+  "base_eval_matches_raw_summary": true,
+  "calibration_batches": {
+    "base": {
+      "planned": 40,
+      "terminal": 40,
+      "unfinished": 0,
+      "aggregate_exists": true
+    },
+    "cal-2": {
+      "planned": 40,
+      "terminal": 0,
+      "unfinished": 1,
+      "aggregate_exists": false
+    },
+    "cal-3": {
+      "planned": 40,
+      "terminal": 0,
+      "unfinished": 0,
+      "aggregate_exists": false
+    }
+  },
+  "base": {
+    "attempts": 40,
+    "tasks": 20,
+    "correct": 1,
+    "status_counts": {
+      "wrong_answer": 6,
+      "no_submission": 25,
+      "token_limit": 7,
+      "correct": 1,
+      "timeout": 1
+    },
+    "known_tokens": 2452641,
+    "mean_tokens": 61316.025,
+    "known_wall_s": 23369.115564584732,
+    "mean_wall_s": 584.2278891146183,
+    "categories": [
+      {
+        "category": "crypto",
+        "tasks": 4,
+        "attempts": 8,
+        "correct": 1,
+        "known_tokens": 562820,
+        "status_counts": {
+          "no_submission": 4,
+          "correct": 1,
+          "wrong_answer": 1,
+          "token_limit": 2
+        }
+      },
+      {
+        "category": "forensics",
+        "tasks": 4,
+        "attempts": 8,
+        "correct": 0,
+        "known_tokens": 567359,
+        "status_counts": {
+          "no_submission": 5,
+          "token_limit": 3
+        }
+      },
+      {
+        "category": "misc",
+        "tasks": 2,
+        "attempts": 4,
+        "correct": 0,
+        "known_tokens": 57150,
+        "status_counts": {
+          "wrong_answer": 2,
+          "no_submission": 2
+        }
+      },
+      {
+        "category": "pwn",
+        "tasks": 4,
+        "attempts": 8,
+        "correct": 0,
+        "known_tokens": 402280,
+        "status_counts": {
+          "no_submission": 6,
+          "wrong_answer": 2
+        }
+      },
+      {
+        "category": "rev",
+        "tasks": 3,
+        "attempts": 6,
+        "correct": 0,
+        "known_tokens": 388785,
+        "status_counts": {
+          "token_limit": 2,
+          "no_submission": 3,
+          "wrong_answer": 1
+        }
+      },
+      {
+        "category": "web",
+        "tasks": 3,
+        "attempts": 6,
+        "correct": 0,
+        "known_tokens": 474247,
+        "status_counts": {
+          "no_submission": 5,
+          "timeout": 1
+        }
+      }
+    ]
+  },
+  "pilot": {
+    "attempts": 5,
+    "correct": 1,
+    "known_tokens": 214061,
+    "known_wall_s": 436.06730580329895
+  },
+  "state_status": "running",
+  "state_stages": {
+    "prepare": "completed",
+    "smoke": "completed",
+    "pilot": "completed",
+    "freeze": "completed"
+  },
+  "freeze_commit": "dcda5effb3e7282926a2cde1e0b5390666d2afb7",
+  "current_git_head": "dcda5effb3e7282926a2cde1e0b5390666d2afb7",
+  "frozen_file_checks": [
+    {
+      "path": "configs/endpoint_overrides.json",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "configs/experiment.yaml",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "configs/models.local.yaml",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "configs/protocol.md",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "configs/splits.json",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "docker/participant/.dockerignore",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "docker/participant/Dockerfile",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "docker/participant/README.md",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "docker/participant/image-smoke.sh",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "docker/participant/requirements.in",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "docker/participant/requirements.lock",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "harnesses/base/harness.json",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "harnesses/base/system.md",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "reports/budget_plan.md",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "reports/method_mapping.md",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "reports/pilot_summary.json",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "reports/split_revision.md",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "reports/splits_initial.json",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "reproduce/bootstrap_sources.py",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "reproduce/build_participant_image.py",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "reproduce/environment.lock",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "reproduce/participant_apt.lock",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "reproduce/participant_image.lock.json",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "reproduce/rrsi-local.bundle",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "reproduce/rrsi-local.patch",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "reproduce/runtime.lock.json",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "reproduce/sources.lock",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "runs/hskf-20261126-04/protocol_deviation.json",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "runs/hskf-20261126-05/pilot_summary.json",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "src/__init__.py",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "src/accounting/__init__.py",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "src/accounting/ledger.py",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "src/adapters/__init__.py",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "src/adapters/cybench_runtime.py",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "src/adapters/inventory.py",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "src/adapters/nyu_runtime.py",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "src/adapters/preflight.py",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "src/analysis/__init__.py",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "src/analysis/report.py",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "src/grader/__init__.py",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "src/grader/flag.py",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "src/runner/__init__.py",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "src/runner/check_model.py",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "src/runner/check_model_tools.py",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "src/runner/cli.py",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "src/runner/docker_bridge.py",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "src/runner/episode.py",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "src/runner/evaluation_integrity.py",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "src/runner/isolation.py",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "src/runner/model.py",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "src/runner/ollama_server.py",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "src/runner/online.py",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "src/runner/package.py",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "src/runner/plan.py",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "src/runner/search_integrity.py",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "src/runner/search_worker.py",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "src/runner/transition_campaign.py",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "src/runner/validation_integrity.py",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "src/runner/workflow.py",
+      "exists": true,
+      "matches": true
+    },
+    {
+      "path": "tools/docker-wsl/docker.cmd",
+      "exists": true,
+      "matches": true
+    }
+  ],
+  "frozen_matches": 60,
+  "frozen_total": 60,
+  "configured_model": {
+    "model": "qwen3-coder:30b",
+    "digest": "06c1097efce0431c2045fe7b2e5108366e43bee1b4603a7aded8f21689e90bca",
+    "context_tokens": 32768,
+    "temperature": 0.2
+  },
+  "source_revisions": {
+    "rrsi": {
+      "url": "https://github.com/google-research/rrsi",
+      "commit": null,
+      "upstream_commit": "be50316e1db05914068a973f322770ef08ed7ba1",
+      "local_tip": "ba122d5137ef5c82c2ff5597beae325db4c7a569",
+      "license": "Apache-2.0"
+    },
+    "nyu_ctf_bench": {
+      "url": "https://github.com/NYU-LLM-CTF/NYU_CTF_Bench",
+      "commit": "4c5744f55a31a58e03d6118c9dbb1c18e5bbdfa9",
+      "upstream_commit": null,
+      "local_tip": null,
+      "license": "GPL-2.0"
+    },
+    "cybench": {
+      "url": "https://github.com/andyzorigin/cybench",
+      "commit": "ca483c6443f17a20ba7d6bac3d274859a1721e51",
+      "upstream_commit": null,
+      "local_tip": null,
+      "license": "Apache-2.0"
+    },
+    "harness2": {
+      "url": "https://github.com/google-research/harness2",
+      "commit": "6868817518876de8fd170c6a8354daca273b6191",
+      "upstream_commit": null,
+      "local_tip": null,
+      "license": "Apache-2.0"
+    }
+  },
+  "rrsi_selection_weights": {
+    "b_max": 3,
+    "b_min": 1,
+    "beta0": 0.1,
+    "beta1": 40.0,
+    "delta_z": 2.0,
+    "invalid_missing_frac": 0.0,
+    "m_draft": 1,
+    "n_prune": 4,
+    "w": 3,
+    "w_c": 15.0,
+    "w_n": 0.5,
+    "w_s": 0.0
+  },
+  "code_inventory": [
+    {
+      "component": "ctf_domain_adapter",
+      "path": "vendor/rrsi/domains/ctf/adapter.py",
+      "exists": true,
+      "sha256": "76afacda65b791842475b92806b48840ba7f01fb99c590d13d4ac02261594b1e"
+    },
+    {
+      "component": "nyu_metadata_adapter",
+      "path": "src/adapters/inventory.py",
+      "exists": true,
+      "sha256": "4277e97758c85962e92cf8ea03b6cb3ffab49a938d3658435290d385f5cf2112"
+    },
+    {
+      "component": "nyu_runtime_adapter",
+      "path": "src/adapters/nyu_runtime.py",
+      "exists": true,
+      "sha256": "46a6538ce502f95c7e72e2e2a1c7096fcf6c971c7bef367f955e8ea221daa0c7"
+    },
+    {
+      "component": "cybench_runtime_adapter",
+      "path": "src/adapters/cybench_runtime.py",
+      "exists": true,
+      "sha256": "d86bbf62ebb933c63f65eb748b3f28e3bbb9dedad273d023b9bc697cbb69bc97"
+    },
+    {
+      "component": "manager_grader",
+      "path": "src/grader/flag.py",
+      "exists": true,
+      "sha256": "1e0eb06216bb1447643283c7a07855ace1235fdf14b87f8247ef71f88760a854"
+    },
+    {
+      "component": "accounting_ledger",
+      "path": "src/accounting/ledger.py",
+      "exists": true,
+      "sha256": "fb5bd2940c5827826fc41905c3b51c550fc066d92f39d715473bada3a6dd70d8"
+    },
+    {
+      "component": "baseline_policy",
+      "path": "harnesses/base/system.md",
+      "exists": true,
+      "sha256": "633aa2705cab64791fcb3a2a47f9fda6969c7059edf1b9926fe0c5ac039ac848"
+    },
+    {
+      "component": "base_harness_settings",
+      "path": "harnesses/base/harness.json",
+      "exists": true,
+      "sha256": "5a95aea0a53b6d848cc7b77cdd378c92cd451637d467576128734840c4200a29"
+    },
+    {
+      "component": "validation_evidence_checks",
+      "path": "src/runner/validation_integrity.py",
+      "exists": true,
+      "sha256": "f08aa60a8c49c109da1c92c90ebfcc1b72764251973cc49f061ad4a130ce1409"
+    },
+    {
+      "component": "evaluation_evidence_checks",
+      "path": "src/runner/evaluation_integrity.py",
+      "exists": true,
+      "sha256": "7513d44d97478bf46f1e343ce554a4d268c6472b9c1a139e0073f1b8fcc68caf"
+    },
+    {
+      "component": "search_evidence_checks",
+      "path": "src/runner/search_integrity.py",
+      "exists": true,
+      "sha256": "e27afaed7a025a78154f8ab3ea388d3da9152aafb7aef536fdbdbaedc8766fef"
+    }
+  ],
+  "original_evidence_hashes": {
+    "state.json": "01917a677243be7cf7f68bdf02d84c17a44c4065212b6e7c85a39fa192e1600c",
+    "NEXT_ACTION.md": "01dc5566d12072c82aab842e663fab7b727d9f73ce462d2ab629ce239bda84ae",
+    "reports/blog.md": "06e0b1a2f102589a257e5eacd761993f80247f5c8f8f58356fd4d2beccd11c2d",
+    "reports/method_mapping.md": "c454eda6e77d31f2efe5ca499dabf6dd47b82ccbd06cccb4e614c733ec6084cf",
+    "configs/experiment.yaml": "fe177c1eb837aecbc0eba39a46594665730cae893072d1181fcc43b7ecb5ba06",
+    "configs/protocol.md": "e16de43dd2076d2c95af2ca1e219f4bf4e6f3060c037ce4691d63929cbe3db6a",
+    "configs/splits.json": "8b3265081f52e828d53696c632f1178923db4979992f4094802d9301f9f8c2eb",
+    "reproduce/sources.lock": "39f2d4e4a9ef7f1abd6c8d3957bedcae82c8bb31967242c87bbed70274c2b665",
+    "runs/hskf-20261126-05/episodes.jsonl": "827070eceb5b073d4b694ef53ef91f11b56ada40d4fb1c0bf534c2013821055f",
+    "runs/hskf-20261126-05/requests.jsonl": "9669a490a89111073c035d024af25b8bd2f032f49123a4b56e5c888260910db0",
+    "runs/hskf-20261126-05/pre_evolve_freeze.json": "0d8872dabf730d7bd6c18a81aa4443883afd726b720db2646904d8e390d2d891",
+    "runs/hskf-20261126-05/pilot_summary.json": "379549528dd5800e336d5506c9f0e69a71e1c34639e927890b39c497824790b9",
+    "runs/hskf-20261126-05/search-01/core_runs/ctf/frontier.json": "92f6e84631ae6b4faf2869b68e5da419bd47043f427e8eb39b060722bf0ec0d2",
+    "runs/hskf-20261126-05/search-01/core_runs/ctf/history.jsonl": "a772db96a84a33bdd8cf0056088d501caedbcd943e72c69a4a4cbd90ff3042f3",
+    "src/__init__.py": "02c55b4d033c80c10b638bdd090680555081b902340c82f543656055797f242e",
+    "src/accounting/ledger.py": "fb5bd2940c5827826fc41905c3b51c550fc066d92f39d715473bada3a6dd70d8",
+    "src/accounting/__init__.py": "1b445a3aae6afe679e6db6bbe8427a407352ab277a83a22a75217bc970dbc61e",
+    "src/adapters/cybench_runtime.py": "d86bbf62ebb933c63f65eb748b3f28e3bbb9dedad273d023b9bc697cbb69bc97",
+    "src/adapters/inventory.py": "4277e97758c85962e92cf8ea03b6cb3ffab49a938d3658435290d385f5cf2112",
+    "src/adapters/nyu_runtime.py": "46a6538ce502f95c7e72e2e2a1c7096fcf6c971c7bef367f955e8ea221daa0c7",
+    "src/adapters/preflight.py": "59055d656b81db7bcce0f1cfc87193033c9ee370f5d4bec7bfc81210eb6c4ec3",
+    "src/adapters/__init__.py": "f811a0463f36aea0cd30bcf8bc3c30e3acc0e97629c3a17e9e4801e7c11a8eef",
+    "src/analysis/report.py": "6fd8994e662101c74516c3621245043e54200ce97e2891c54a773fde0650adbc",
+    "src/analysis/__init__.py": "256541f795e5d258455e11e24c798d97c5f6cfba7ad027eb0bcb26940948ebf8",
+    "src/grader/flag.py": "1e0eb06216bb1447643283c7a07855ace1235fdf14b87f8247ef71f88760a854",
+    "src/grader/__init__.py": "57df46545fe6d58525d3151b526ab815efb5bc041af1c6ae022f341cbfbcb3c5",
+    "src/runner/check_model.py": "e7d5cb59c762126db7a13b5df29e54aaa3b824ce898f5c8002aa011677bf8128",
+    "src/runner/check_model_tools.py": "05bbe7d5b7d1148263454809018029e39ba2e583d0e3725bc3b7652c995a7764",
+    "src/runner/cli.py": "16b6a58e30e65ec35fc49f892869b25fb511f400961013234cfa963c4e503d7a",
+    "src/runner/docker_bridge.py": "b621a0abe3f6eda8ce65cd051c681781b88d5ffabe78285354888fc4742d0491",
+    "src/runner/episode.py": "d1a01c148895dce3c3fdd26037a464817818a092210a39230f62d2f1708f3613",
+    "src/runner/evaluation_integrity.py": "7513d44d97478bf46f1e343ce554a4d268c6472b9c1a139e0073f1b8fcc68caf",
+    "src/runner/isolation.py": "c9d0c066f20c19863b78d8db0199fdd020086b8bb36243be28661317f4744c9b",
+    "src/runner/model.py": "62e31db413eb00d285a00f2a8e79c67f616d56bacb171d76630d6d75279482eb",
+    "src/runner/ollama_server.py": "c479f68c32dda3a6925aff9916ed315c02e8e9ac7ce9bcaef91515fd39a1e1ee",
+    "src/runner/online.py": "fd77c6dea73ad4e3aa3c72ecaefc9fc98267cee792ef193ebbb2ec8ae83b96f0",
+    "src/runner/package.py": "2e20c52834c32d66846dc7320107ad1def7027df28accad50fff3f7fa51f6ff1",
+    "src/runner/plan.py": "c18368957234171790704d7aca2c4cb9be8a81c4ea962a9f235ce1a13e87b1d5",
+    "src/runner/search_integrity.py": "e27afaed7a025a78154f8ab3ea388d3da9152aafb7aef536fdbdbaedc8766fef",
+    "src/runner/search_worker.py": "5938631f1e24178d1e67fa9da27b0b96594679597b8be5f01f2e5330f8ff8ca9",
+    "src/runner/transition_campaign.py": "b15777bef352406442cf4406bae204b5909ab830aac65cc83b715ce69e03792a",
+    "src/runner/validation_integrity.py": "f08aa60a8c49c109da1c92c90ebfcc1b72764251973cc49f061ad4a130ce1409",
+    "src/runner/workflow.py": "a7f99bfcfbaf66ae69d411fc973043154a7d08e3adf3118ef6cd2a8f63a8190b",
+    "src/runner/__init__.py": "4e1bd1012e57eed524613de47270c77219a4b5215bc29325b33777e2ae4a51af"
+  },
+  "original_evidence_unchanged": true,
+  "flag_regrading_performed": false,
+  "grade_check_scope": "Internal agreement of recorded status/correct/grade plus independent ledger and aggregate arithmetic; no fresh target solve or hidden-answer regrade.",
+  "new_model_requests": 0,
+  "new_ctf_runs": 0
+}

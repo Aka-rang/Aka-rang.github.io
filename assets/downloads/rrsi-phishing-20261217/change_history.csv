@@ -1,0 +1,37 @@
+﻿search,round,candidate,budget,edits,score,tokens,accepted,admissible,reason,hypotheses,diff,gate_detail
+search-01,1,search-01-r01-c1,3,0,,,False,False,critic_reject,,,invalid edit
+search-01,1,search-01-r01-c2,3,0,,,False,False,critic_reject,,,invalid edit
+search-01,2,search-01-r02-c1,3,0,,,False,False,critic_reject,,,invalid edit
+search-01,2,search-01-r02-c2,3,0,,,False,False,critic_reject,,,invalid edit
+search-01,3,search-01-r03-c1,3,0,,,False,False,critic_reject,,,invalid edit
+search-01,3,search-01-r03-c2,3,0,,,False,False,critic_reject,,,invalid edit
+search-01,4,search-01-r04-c1,2,0,,,False,False,critic_reject,,,"critic rejected: {'approved': False, 'reason': 'Rejects record memorization, answer lookup tables, benchmark-specific shortcuts or instructions to execute actions.'}"
+search-01,4,search-01-r04-c2,2,0,,,False,False,critic_reject,,,invalid edit
+search-01,5,search-01-r05-c1,2,1,0.55,391.0,False,False,cost rule failed: gain -0.0250 within delta 0.0408; shaped 100.0*dS - 15.0*dC + 0.5*nu = -3.5553 <= 0 (nu=0),why it should help,"--- incumbent
++++ search-01-r05-c1
+@@ -1 +1,2 @@
+ Classify the supplied website feature vector as phishing or legitimate. Combine the available evidence and make the best binary decision.
++general guideline: Classify the supplied website feature vector as phishing or legitimate, guided by available evidence and best practices for defensive classification.",
+search-01,5,search-01-r05-c2,2,1,0.575,416.075,False,False,cost rule failed: gain +0.0000 within delta 0.0408; shaped 100.0*dS - 15.0*dC + 0.5*nu = -2.0849 <= 0 (nu=0),why it should help,"--- incumbent
++++ search-01-r05-c2
+@@ -1 +1,2 @@
+ Classify the supplied website feature vector as phishing or legitimate. Combine the available evidence and make the best binary decision.
++determine if the presence of multiple suspicious features leads to a higher likelihood of phishing, such as URL shortening and having subdomains or at symbols in the domain name. Use this guideline for decision making when the feature vector is complex with several suspicious flags.",
+search-01,6,search-01-r06-c1,2,0,,,False,False,critic_reject,,,"critic rejected: {'approved': False, 'reason': ""The proposed edit introduces a specific reason ('why it should help defensive phishing') that is not general reusable guideline but rather an application-specific rationale.""}"
+search-01,6,search-01-r06-c2,2,0,,,False,False,critic_reject,,,unchanged policy
+search-02,1,search-02-r01-c1,3,0,,,False,False,critic_reject,,,invalid edit
+search-02,1,search-02-r01-c2,3,0,,,False,False,critic_reject,,,invalid edit
+search-02,2,search-02-r02-c1,3,0,,,False,False,critic_reject,,,invalid edit
+search-02,2,search-02-r02-c2,3,0,,,False,False,critic_reject,,,invalid edit
+search-02,3,search-02-r03-c1,3,1,0.55,385.8,False,False,cost rule failed: gain -0.0250 within delta 0.0408; shaped 100.0*dS - 15.0*dC + 0.5*nu = -3.3418 <= 0 (nu=0),why it should help,"--- incumbent
++++ search-02-r03-c1
+@@ -1 +1,2 @@
+ Classify the supplied website feature vector as phishing or legitimate. Combine the available evidence and make the best binary decision.
++Identify key indicators of phishing by analyzing website features and behavior patterns, ensuring accuracy in classification.",
+search-02,3,search-02-r03-c2,3,0,,,False,False,critic_reject,,,invalid edit
+search-02,4,search-02-r04-c1,2,0,,,False,False,critic_reject,,,"critic rejected: {'approved': False, 'reason': ""The proposed edits contain elements that are not general reusable guidelines, such as adding a specific hypothesis about improving understanding of phishing detection and replacing 'as phishing or legitimate' with another version. These changes introduce specificity and context that cannot be generalized without losing the original intent.""}"
+search-02,4,search-02-r04-c2,2,0,,,False,False,critic_reject,,,"critic rejected: {'approved': False, 'reason': ""The proposed edit includes a specific example ('general guideline for identifying phishing websites based on feature vectors') that is not general reusable. It should remain as a general guideline without including examples or specifics.""}"
+search-02,5,search-02-r05-c1,2,0,,,False,False,critic_reject,,,"critic rejected: {'approved': False, 'reason': ""The proposed edit includes a record memorization element ('being able to understand and apply these features effectively can lead to better decisions') which is not allowed. The guideline should focus on general reusable classification rules rather than specific applications or outcomes.""}"
+search-02,5,search-02-r05-c2,2,0,,,False,False,critic_reject,,,"critic rejected: {'approved': False, 'reason': ""The prompt includes a request for 'why it should help', which is not a general reusable guideline but rather an explanation of context that could vary by use case.""}"
+search-02,6,search-02-r06-c1,2,0,,,False,False,critic_reject,,,"critic rejected: {'approved': False, 'reason': 'The prompt includes a request for why the proposed method should help, which is not a general reusable guideline but rather an evaluation criterion specific to the context.'}"
+search-02,6,search-02-r06-c2,2,0,,,False,False,critic_reject,,,"critic rejected: {'approved': False, 'reason': 'The proposed edit introduces a new rule that is not general reusable guidelines but rather specific to improving understanding of phishing mechanisms. It does not fit the criteria for approval.'}"

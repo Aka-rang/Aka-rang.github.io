@@ -1,0 +1,125 @@
+{
+  "verified_from_saved_records": true,
+  "new_model_calls": 0,
+  "requests": 1144,
+  "tokens": 435739,
+  "arms": [
+    {
+      "arm": "A",
+      "correct": 69,
+      "n": 120,
+      "mean_tokens": 365.35
+    },
+    {
+      "arm": "B",
+      "correct": 67,
+      "n": 120,
+      "mean_tokens": 1071.2333
+    },
+    {
+      "arm": "C1",
+      "correct": 71,
+      "n": 120,
+      "mean_tokens": 365.4083
+    },
+    {
+      "arm": "C2",
+      "correct": 73,
+      "n": 120,
+      "mean_tokens": 365.4833
+    }
+  ],
+  "comparisons": {
+    "mean(C1,C2)-A": {
+      "pp": 2.5,
+      "ci_pp": [
+        0.0,
+        5.833333333333333
+      ]
+    },
+    "B-A": {
+      "pp": -1.6666666666666667,
+      "ci_pp": [
+        -5.0,
+        1.6666666666666667
+      ]
+    },
+    "C1-A": {
+      "pp": 1.6666666666666667,
+      "ci_pp": [
+        0.0,
+        4.166666666666667
+      ]
+    },
+    "C2-A": {
+      "pp": 3.3333333333333335,
+      "ci_pp": [
+        0.0,
+        7.5
+      ]
+    }
+  },
+  "rounds": [
+    {
+      "search": "search-01",
+      "round": 1,
+      "evaluated": 0
+    },
+    {
+      "search": "search-01",
+      "round": 2,
+      "evaluated": 0
+    },
+    {
+      "search": "search-01",
+      "round": 3,
+      "evaluated": 0
+    },
+    {
+      "search": "search-01",
+      "round": 4,
+      "evaluated": 0
+    },
+    {
+      "search": "search-01",
+      "round": 5,
+      "evaluated": 2
+    },
+    {
+      "search": "search-01",
+      "round": 6,
+      "evaluated": 0
+    },
+    {
+      "search": "search-02",
+      "round": 1,
+      "evaluated": 0
+    },
+    {
+      "search": "search-02",
+      "round": 2,
+      "evaluated": 0
+    },
+    {
+      "search": "search-02",
+      "round": 3,
+      "evaluated": 1
+    },
+    {
+      "search": "search-02",
+      "round": 4,
+      "evaluated": 0
+    },
+    {
+      "search": "search-02",
+      "round": 5,
+      "evaluated": 0
+    },
+    {
+      "search": "search-02",
+      "round": 6,
+      "evaluated": 0
+    }
+  ],
+  "original_archive_sha256": "5c489bc0c8a3dbf7efa04eebc0d4ff9e6efb42e58377e1bda04b3b2b8a37c661"
+}
