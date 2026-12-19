@@ -1,9 +1,9 @@
 /* Homepage */
+.home-overview { align-items: center; margin-block: clamp(2.25rem, 4vw, 3.75rem) clamp(2.5rem, 4vw, 3.5rem); }
 .home-intro {
   display: flex;
   align-items: flex-start;
   gap: clamp(1rem, 2.5vw, 1.85rem);
-  margin-block: clamp(2.25rem, 4vw, 3.75rem) clamp(2.5rem, 4vw, 3.5rem);
 }
 .home-intro img {
   flex: none;
@@ -19,7 +19,7 @@
 .home-links svg, .home-heading svg { width: .95rem; height: .95rem; }
 .home-links a:hover, .home-entry h3 a:hover { text-decoration: underline; text-underline-offset: .2em; }
 
-.home-columns { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(18rem, 1fr); gap: clamp(2rem, 5vw, 4.25rem); }
+.home-overview, .home-columns { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(18rem, 1fr); gap: clamp(2rem, 5vw, 4.25rem); }
 .home-heading {
   display: flex;
   align-items: baseline;
@@ -64,18 +64,57 @@
 .home-side .recent time { font-size: .8rem; }
 .home-side .recent-title small { background: none; color: var(--muted); padding: 0; font-weight: 500; }
 
+/* Public vulnerability disclosures */
+.home-cves {
+  --cve-medium-ink: #855807;
+  --cve-medium-bg: #fff3db;
+  --cve-high-ink: #ad333c;
+  --cve-high-bg: #fdebed;
+  min-width: 0;
+  padding: 1rem 1.15rem .8rem;
+  border: 1px solid var(--rule);
+  border-radius: .7rem;
+  background: var(--surface);
+}
+html[data-mode=dark] .home-cves {
+  --cve-medium-ink: #efc06f;
+  --cve-medium-bg: #322a1c;
+  --cve-high-ink: #ef9d9b;
+  --cve-high-bg: #382124;
+}
+.cve-heading { display: flex; align-items: baseline; justify-content: space-between; gap: .75rem; margin-bottom: .4rem; }
+.cve-heading h2 { font-size: 1.05rem; font-weight: 700; }
+.cve-heading h2 span { margin-left: .4rem; font-size: .76rem; font-weight: 500; color: var(--muted); white-space: nowrap; }
+.cve-product { color: var(--muted); font-size: .76rem; }
+.cve-list { list-style: none; padding: 0; }
+.cve-list li + li { border-top: 1px solid var(--rule); }
+.cve-list li { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .6rem 0; }
+.cve-copy { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; gap: .15rem; }
+.cve-copy a { min-height: 1.5rem; }
+.cve-id { display: flex; align-items: center; gap: .3rem; color: var(--ink); font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .79rem; font-weight: 650; letter-spacing: -.015em; white-space: nowrap; }
+.cve-id svg { width: .8rem; height: .8rem; color: var(--muted); }
+.cve-title { display: inline-flex; align-items: center; color: var(--body); font-size: .86rem; line-height: 1.45; }
+.cve-copy a:hover, .cve-id:hover svg { color: var(--accent); }
+.cve-title:hover, .cve-title:focus-visible { text-decoration: underline; text-underline-offset: .2em; }
+.cve-risk { display: inline-flex; flex: none; align-items: center; gap: .4rem; padding: .2rem .45rem; border-radius: .3rem; font-size: .69rem; line-height: 1.5; font-variant-numeric: tabular-nums; }
+.cve-risk strong { font-size: .77rem; font-weight: 750; }
+.cve-risk--medium { color: var(--cve-medium-ink); background: var(--cve-medium-bg); }
+.cve-risk--high { color: var(--cve-high-ink); background: var(--cve-high-bg); }
+.cve-basis { padding-top: .55rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: .72rem; }
+
 @media (min-width: 1280px) and (prefers-reduced-motion: no-preference) {
   /* Leave the fixed desktop character its own space while the page scrolls. */
   .home { margin-inline-start: max(0px, calc(16.25rem + 50% - 50vw)); }
 }
 @media (max-width: 850px) {
-  .home-columns { grid-template-columns: minmax(0, 1fr); gap: 2.2rem; }
+  .home-overview, .home-columns { grid-template-columns: minmax(0, 1fr); gap: 2.2rem; }
   .home-side { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; }
   .home-side > section + section { margin-top: 0; }
   .home-side > section:only-child { grid-column: 1 / -1; }
 }
 @media (max-width: 680px) {
-  .home-intro { display: grid; grid-template-columns: 3.4rem minmax(0, 1fr); align-items: center; gap: 0 .9rem; margin-block: 1.8rem 2.25rem; }
+  .home-overview { margin-block: 1.8rem 2.25rem; gap: 1.6rem; }
+  .home-intro { display: grid; grid-template-columns: 3.4rem minmax(0, 1fr); align-items: center; gap: 0 .9rem; }
   .home-intro img { width: 3.4rem; }
   .home-intro > div { display: contents; }
   .home-intro h1 { margin: 0; font-size: clamp(1.6rem, 7vw, 2rem); }
@@ -83,6 +122,7 @@
   .home-intro p { margin-top: .85rem; font-size: 1rem; }
   .home-intro p br { display: none; }
   .home-links { margin-top: .7rem; }
+  .home-cves { padding-inline: .95rem; }
   .home-side { display: block; }
   .home-side > section + section { margin-top: 2rem; }
   .home-entry { padding-block: 1.1rem; }

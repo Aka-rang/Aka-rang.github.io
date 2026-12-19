@@ -1,0 +1,25 @@
+# Public advisory scores. Use one CVSS version consistently across the list.
+product: phpMyFAQ
+cvss_version: "3.1"
+items:
+  - id: CVE-2026-140384
+    title: 사용자 관리 기능의 계정 탈취
+    severity: medium
+    severity_label: Medium
+    score: "6.5"
+    post_url: /posts/phpmyfaq-cve-2026-140384/
+    advisory_url: https://github.com/thorsten/phpMyFAQ/security/advisories/GHSA-89fq-vwcf-wg3m
+  - id: CVE-2026-140385
+    title: WebAuthn 인증 응답 재사용
+    severity: high
+    severity_label: High
+    score: "7.4"
+    post_url: /posts/phpmyfaq-cve-2026-140385/
+    advisory_url: https://github.com/thorsten/phpMyFAQ/security/advisories/GHSA-9x3h-47wp-hxch
+  - id: CVE-2026-140387
+    title: 카테고리 언어 권한 우회
+    severity: medium
+    severity_label: Medium
+    score: "4.3"
+    post_url: /posts/phpmyfaq-cve-2026-140387/
+    advisory_url: https://github.com/thorsten/phpMyFAQ/security/advisories/GHSA-vfm4-59w4-g8j9

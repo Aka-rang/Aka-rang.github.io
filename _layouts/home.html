@@ -5,17 +5,20 @@ layout: default
   {% include legacy-page.html %}
 {% else %}
   <div class="home">
-    <header class="home-intro">
-      <img src="{{ site.avatar | relative_url }}" alt="" width="82" height="82">
-      <div>
-        <h1>한혁의 보안 노트</h1>
-        <p>CTF 문제를 풀다가 어디서 막혔는지, 어떻게 실마리를 찾았는지 적어 둡니다.<br> 논문을 읽고 직접 해 본 실험과 팀 프로젝트 이야기도 씁니다.</p>
-        <div class="home-links">
-          <a href="{{ '/blog/' | relative_url }}">글 읽기 {% include icon.html name='arrow' %}</a>
-          <a href="{{ '/projects/' | relative_url }}">프로젝트 보기 {% include icon.html name='arrow' %}</a>
+    <div class="home-overview">
+      <header class="home-intro">
+        <img src="{{ site.avatar | relative_url }}" alt="" width="82" height="82">
+        <div>
+          <h1>한혁의 보안 노트</h1>
+          <p>CTF 문제를 풀다가 어디서 막혔는지, 어떻게 실마리를 찾았는지 적어 둡니다.<br> 논문을 읽고 직접 해 본 실험과 팀 프로젝트 이야기도 씁니다.</p>
+          <div class="home-links">
+            <a href="{{ '/blog/' | relative_url }}">글 읽기 {% include icon.html name='arrow' %}</a>
+            <a href="{{ '/projects/' | relative_url }}">프로젝트 보기 {% include icon.html name='arrow' %}</a>
+          </div>
         </div>
-      </div>
-    </header>
+      </header>
+      {% include home-cves.html %}
+    </div>
 
     <div class="home-columns">
       <section id="post-list" aria-labelledby="selected-title">
