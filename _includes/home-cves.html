@@ -1,12 +1,13 @@
 {% assign cves = site.data.cves %}
 {% if cves.items.size > 0 %}
+  {% assign ranked_cves = cves.items | sort: 'score' | reverse %}
   <section class="home-cves" aria-labelledby="home-cves-title">
     <header class="cve-heading">
       <h2 id="home-cves-title">제보한 CVE <span>{{ cves.items.size }}건</span></h2>
       <span class="cve-product">{{ cves.product | escape }}</span>
     </header>
-    <ul class="cve-list">
-      {% for cve in cves.items %}
+    <ul class="cve-list" role="list" tabindex="0" aria-labelledby="home-cves-title" aria-describedby="home-cves-basis">
+      {% for cve in ranked_cves %}
         <li>
           <div class="cve-copy">
             <a class="cve-id" href="{{ cve.advisory_url | escape }}" target="_blank" rel="noopener noreferrer">
@@ -25,6 +26,6 @@
         </li>
       {% endfor %}
     </ul>
-    <p class="cve-basis">CVSS v{{ cves.cvss_version | escape }} · 공개 권고문 기준</p>
+    <p class="cve-basis" id="home-cves-basis">공개 권고문 CVSS v{{ cves.cvss_version | escape }} · 높은 점수순</p>
   </section>
 {% endif %}
